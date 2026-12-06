@@ -9,7 +9,7 @@ github_username: "hyun-devlog"   # GitHub 아이디
 
 # username.github.io 저장소라면 아래 두 줄 그대로 두세요.
 # 다른 이름의 저장소(예: username.github.io/blog)라면 baseurl: "/blog"
-url: "https://github.com/hyun-devlog"
+url: "https://hyun-devlog.github.io"
 baseurl: ""
 
 lang: ko
