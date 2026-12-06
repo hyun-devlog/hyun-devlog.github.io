@@ -12,5 +12,6 @@ permalink: /tags/
 
 {% for t in tags %}
   <h2 class="section-title" id="{{ t[0] | replace: ' ', '-' }}">#{{ t[0] }}</h2>
-  {% include post-list.html posts=t[1] %}
+  {% assign tag_posts = t[1] %}
+  {% include post-list.html posts=tag_posts %}
 {% endfor %}
