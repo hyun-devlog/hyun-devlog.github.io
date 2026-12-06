@@ -1,0 +1,38 @@
+<!-- GitHub 실제 잔디: 캘린더(assets/data/github-contributions.json) + 3D(profile-3d-contrib/*.svg)
+     데이터는 .github/workflows/github-3d-contrib.yml 이 매일 갱신합니다. 데이터가 없으면 영역 전체가 숨겨져요. -->
+<section class="gh-contrib" id="gh-contrib" hidden
+         data-json="{{ '/assets/data/github-contributions.json' | relative_url }}"
+         data-svg-light="{{ '/profile-3d-contrib/profile-green-animate.svg' | relative_url }}"
+         data-svg-dark="{{ '/profile-3d-contrib/profile-night-green.svg' | relative_url }}">
+  <div class="section-head">
+    <h2>GitHub Contributions</h2>
+    <div class="seg" role="tablist" aria-label="보기 방식">
+      <button class="seg-btn active" role="tab" data-view="cal">캘린더</button>
+      <button class="seg-btn" role="tab" data-view="3d">3D</button>
+    </div>
+  </div>
+
+  <div class="gh-panel" data-panel="cal">
+    <div class="gh-stats">
+      <div><strong data-stat="total">-</strong><span>지난 1년 기여</span></div>
+      <div><strong data-stat="current">-</strong><span>현재 연속</span></div>
+      <div><strong data-stat="longest">-</strong><span>최장 연속</span></div>
+      <div><strong data-stat="best">-</strong><span>하루 최다</span></div>
+    </div>
+    <div class="gh-cal-wrap"><div class="gh-cal" id="gh-cal"></div></div>
+    <div class="gh-foot">
+      <a href="https://github.com/{{ site.github_username }}">@{{ site.github_username }}</a>
+      <span class="gh-updated" data-stat="updated"></span>
+      <span class="gh-legend">Less
+        <i class="lv0"></i><i class="lv1"></i><i class="lv2"></i><i class="lv3"></i><i class="lv4"></i>
+      More</span>
+    </div>
+  </div>
+
+  <div class="gh-panel" data-panel="3d" hidden>
+    <div class="contrib-frame">
+      <img class="only-light" alt="GitHub 기여 그래프 (3D)">
+      <img class="only-dark" alt="GitHub 기여 그래프 (3D, 다크)">
+    </div>
+  </div>
+</section>

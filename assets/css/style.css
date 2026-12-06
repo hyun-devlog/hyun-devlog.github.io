@@ -340,3 +340,56 @@ mark { background: #ffe58a; color: #191f28; border-radius: 3px; padding: 0 1px; 
   .contrib-frame { overflow-x: auto; }
   .contrib-frame img { min-width: 640px; }
 }
+
+/* =========================================================
+   GitHub 실제 잔디 (캘린더 + 3D 탭)
+   ========================================================= */
+:root {
+  --gh-0: #ebedf0; --gh-1: #9be9a8; --gh-2: #40c463; --gh-3: #30a14e; --gh-4: #216e39;
+  --gh-cell: 12px; --gh-gap: 3px;
+}
+[data-theme="dark"] {
+  --gh-0: #1d2128; --gh-1: #0e4429; --gh-2: #006d32; --gh-3: #26a641; --gh-4: #39d353;
+}
+.seg { display: inline-flex; padding: 3px; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 10px; }
+.seg-btn { padding: 4px 14px; border-radius: 7px; font-size: .85rem; color: var(--muted); font-weight: 600; }
+.seg-btn.active { background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+
+.gh-panel[data-panel="cal"] {
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--card);
+  padding: 22px 24px 18px;
+}
+.gh-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 20px; }
+.gh-stats div { display: flex; flex-direction: column; }
+.gh-stats strong { font-size: 1.45rem; letter-spacing: -0.03em; line-height: 1.3; }
+.gh-stats span { font-size: .82rem; color: var(--muted); }
+
+.gh-cal-wrap { overflow-x: auto; padding-bottom: 4px; }
+.gh-cal { width: max-content; margin: 0 auto; font-size: .72rem; color: var(--muted); }
+.gh-months { display: grid; grid-auto-flow: column; grid-auto-columns: calc(var(--gh-cell) + var(--gh-gap));
+             margin-left: 26px; height: 18px; line-height: 18px; }
+.gh-months span { white-space: nowrap; overflow: visible; }
+.gh-body { display: flex; gap: 6px; }
+.gh-days { display: grid; grid-template-rows: repeat(7, var(--gh-cell)); gap: var(--gh-gap); width: 20px; }
+.gh-days span { line-height: var(--gh-cell); }
+.gh-grid { display: flex; gap: var(--gh-gap); }
+.gh-week { display: grid; grid-template-rows: repeat(7, var(--gh-cell)); gap: var(--gh-gap); }
+.gh-week i, .gh-legend i {
+  display: block; width: var(--gh-cell); height: var(--gh-cell); border-radius: 3px;
+  outline: 1px solid rgba(27,31,35,.06); outline-offset: -1px;
+}
+.gh-week i.empty { visibility: hidden; }
+.gh-week i:hover { outline: 1.5px solid var(--text); }
+.lv0 { background: var(--gh-0); } .lv1 { background: var(--gh-1); } .lv2 { background: var(--gh-2); }
+.lv3 { background: var(--gh-3); } .lv4 { background: var(--gh-4); }
+
+.gh-foot { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: .82rem; color: var(--muted); }
+.gh-foot a { color: var(--text-2); font-weight: 600; }
+.gh-legend { margin-left: auto; display: inline-flex; align-items: center; gap: 3px; }
+.gh-legend i { width: 10px; height: 10px; }
+
+@media (max-width: 760px) {
+  .gh-panel[data-panel="cal"] { padding: 18px 16px 14px; }
+  .gh-stats { grid-template-columns: repeat(2, 1fr); row-gap: 14px; }
+  .gh-updated { display: none; }
+}

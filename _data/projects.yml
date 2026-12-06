@@ -6,8 +6,8 @@
   period: "2026.12 ~"
   summary: "GitHub Pages와 Jekyll로 직접 만든 공부 기록 블로그. 검색, 시리즈, 3D 잔디 연동."
   stack: ["Jekyll", "HTML/CSS", "JavaScript", "GitHub Actions"]
-  github: "https://github.com/your-github-id/your-github-id.github.io"
-  demo: "https://your-github-id.github.io"
+  github: "https://github.com/hyun-devlog/hyun-devlog.github.io"
+  demo: "https://hyun-devlog.github.io/"
   featured: true
 
 - title: "예약 관리 API 서버"
