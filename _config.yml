@@ -3,13 +3,13 @@
 # ==============================================
 title: "My Study Log"
 description: "배운 것을 기록하는 공간"
-author: "홍길동"
-email: "you@example.com"
-github_username: "your-github-id"   # GitHub 아이디
+author: "000"
+email: "sohyun309097@gmail.com"
+github_username: "hyun-devlog"   # GitHub 아이디
 
 # username.github.io 저장소라면 아래 두 줄 그대로 두세요.
 # 다른 이름의 저장소(예: username.github.io/blog)라면 baseurl: "/blog"
-url: "https://your-github-id.github.io"
+url: "https://github.com/hyun-devlog"
 baseurl: ""
 
 lang: ko
