@@ -10,19 +10,46 @@
   demo: "https://hyun-devlog.github.io/"
   featured: true
 
-- title: "예약 관리 API 서버"
+- title: "mini-sdv"
   emoji: "🗓"
-  period: "2026.09 ~ 2026.11"
-  summary: "동시 예약 요청에서 생기는 중복 예약 문제를 비관적 락과 Redis 분산 락으로 해결."
-  stack: ["Spring Boot", "JPA", "MySQL", "Redis"]
-  github: "https://github.com/your-github-id/reservation-api"
-  post: "/posts/process-vs-thread/"   # 관련 트러블슈팅 글 (선택)
+  period: "2026.12 ~"
+  summary: ""
+  stack: ["C", "C++"]
+  github: "https://github.com/hyun-devlog/mini-sdv"
+  # post: "/posts/process-vs-thread/"   # 관련 트러블슈팅 글 (선택)
   featured: true
 
-- title: "알고리즘 풀이 저장소"
-  emoji: "🧩"
-  period: "2026.03 ~"
-  summary: "백준·프로그래머스 풀이 300+ 문제. 유형별로 정리하고 회고 남기기."
-  stack: ["Java", "Python"]
-  github: "https://github.com/your-github-id/algorithm"
+- title: "stm32-sensor-ecu-diagnostics"
+  emoji: "🗓"
+  period: "2026.11 ~"
+  summary: "STM32G0B1 기반 센서 ECU 진단 시스템으로 센서의 이상 상태를 감지하여 Diagnostic Trouble Code(DTC)로 관리하고, PC-Based Diagnostic Tester를 통해 UDS(Unified Diagnostic Services) 기반 진단 기능을 제공하는 프로젝트"
+  stack: ["C++", "C", "NUCLEO-G0B1RE", "Easy Module Shield"]
+  github: "https://github.com/hyun-devlog/stm32-sensor-ecu-diagnostics"
+  # post: "/posts/process-vs-thread/"   # 관련 트러블슈팅 글 (선택)
   featured: true
+
+- title: "mini-ros2"
+  emoji: "🗓"
+  period: "2026.11 ~"
+  summary: "C++17과 POSIX 소켓을 기반으로 ROS 2의 핵심 아키텍처 및 내부 동작 원리를 직접 구현하는 프로젝트"
+  stack: ["C++", "Python", "CMake"]
+  github: "https://github.com/hyun-devlog/mini-ros2"
+  # post: "/posts/process-vs-thread/"   # 관련 트러블슈팅 글 (선택)
+  featured: true
+
+- title: "ros2-autocar"
+  emoji: "🗓"
+  period: "2026.11 ~"
+  summary: "ROS 2 기반 이동 로봇의 상태를 모니터링하고, 이상 발생 시 주행을 제한하거나 정지 명령을 전달하며, 장애 유형에 따라 정의된 코드를 출력하는 프로젝트"
+  stack: ["C++", "Raspberry Pi 5", "ROS2", "STM32F407", "LD19"]
+  github: "https://github.com/hyun-devlog/mini-sdv"
+  # post: "/posts/process-vs-thread/"   # 관련 트러블슈팅 글 (선택)
+  featured: true
+
+# - title: "알고리즘 풀이 저장소"
+#   emoji: "🧩"
+#   period: "2026.03 ~"
+#   summary: "백준·프로그래머스 풀이 300+ 문제. 유형별로 정리하고 회고 남기기."
+#   stack: ["Java", "Python"]
+#   github: "https://github.com/your-github-id/algorithm"
+#   featured: true
