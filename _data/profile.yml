@@ -1,26 +1,20 @@
 # 홈 화면 소개 영역 — 여기만 고치면 됩니다
-name: "홍길동"
-role: "Backend Developer"
+name: "OOO"
+role: "Software Engineer"
 headline: "배운 것을 기록하고, 기록한 것으로 성장합니다."
 intro: >
-  Java와 Spring으로 서비스를 만들고, CS 기초를 꾸준히 공부하고 있습니다.
-  문제를 해결한 과정과 배운 점을 이 블로그에 기록합니다.
+  C++과 C로 서비스를 만들고, CS 기초를 꾸준히 공부하고 있습니다.
+  하루의 공부를 이 블로그에 기록합니다.
 
 # 프로필 사진: 비워두면 GitHub 프로필 사진을 자동으로 사용
 avatar: ""
 
 links:
-  - { label: "GitHub",  url: "https://github.com/your-github-id", icon: "github" }
-  - { label: "Email",   url: "mailto:you@example.com",           icon: "mail" }
+  - { label: "GitHub",  url: "https://github.com/hyun-devlog", icon: "github" }
+  # - { label: "Email",   url: "mailto:you@example.com",           icon: "mail" }
   # - { label: "LinkedIn", url: "https://linkedin.com/in/...",   icon: "link" }
   # - { label: "이력서",    url: "/assets/resume.pdf",             icon: "file" }
 
 stack:
-  - group: "Backend"
-    items: ["Java", "Spring Boot", "JPA"]
-  - group: "Database"
-    items: ["MySQL", "Redis"]
-  - group: "DevOps"
-    items: ["Docker", "GitHub Actions", "AWS"]
-  - group: "Tools"
-    items: ["Git", "IntelliJ", "Notion"]
+  - group: "Language"
+    items: ["C++", "C"]
