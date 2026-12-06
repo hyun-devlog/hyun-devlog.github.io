@@ -1,0 +1,16 @@
+---
+title: Tags
+permalink: /tags/
+---
+{% assign tags = site.tags | sort %}
+
+<div class="tag-cloud">
+  {% for t in tags %}
+    <a class="tag" href="#{{ t[0] | replace: ' ', '-' }}">#{{ t[0] }} <small>{{ t[1].size }}</small></a>
+  {% endfor %}
+</div>
+
+{% for t in tags %}
+  <h2 class="section-title" id="{{ t[0] | replace: ' ', '-' }}">#{{ t[0] }}</h2>
+  {% include post-list.html posts=t[1] %}
+{% endfor %}

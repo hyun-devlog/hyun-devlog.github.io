@@ -1,0 +1,14 @@
+{% comment %}
+  사용법: {% include post-list.html posts=site.posts %}
+{% endcomment %}
+<ul class="post-list">
+  {% for post in include.posts %}
+  <li>
+    <span class="post-date">{{ post.date | date: "%Y.%m.%d" }}</span>
+    <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+    {% if post.categories.size > 0 %}
+      <span class="post-cat">{{ post.categories | join: " › " }}</span>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>

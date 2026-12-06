@@ -1,0 +1,9 @@
+---
+title: Archive
+permalink: /archive/
+---
+{% assign by_year = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+{% for y in by_year %}
+  <h2 class="section-title">{{ y.name }} <small>({{ y.items.size }})</small></h2>
+  {% include post-list.html posts=y.items %}
+{% endfor %}

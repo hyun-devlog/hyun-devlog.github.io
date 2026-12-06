@@ -1,0 +1,19 @@
+---
+title: TIL (Today I Learned)
+permalink: /til/
+---
+<p>매일 배운 것을 짧게 남기는 곳입니다. 쌓인 TIL은 나중에 정리글로 다시 묶어요.</p>
+
+{% assign til_posts = site.posts | where_exp: "p", "p.categories contains 'TIL'" %}
+
+<div class="til-calendar" aria-label="최근 1년 기록">
+  {% assign til_dates = "" %}
+  {% for p in til_posts %}{% capture til_dates %}{{ til_dates }}{{ p.date | date: "%Y-%m-%d" }},{% endcapture %}{% endfor %}
+  <div id="til-grass" data-dates="{{ til_dates }}"></div>
+</div>
+
+{% assign by_month = til_posts | group_by_exp: "p", "p.date | date: '%Y년 %m월'" %}
+{% for m in by_month %}
+  <h2 class="section-title">{{ m.name }} <small>({{ m.items.size }})</small></h2>
+  {% include post-list.html posts=m.items %}
+{% endfor %}

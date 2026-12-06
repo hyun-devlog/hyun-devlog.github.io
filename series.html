@@ -1,0 +1,20 @@
+---
+title: Series
+permalink: /series/
+---
+<p>한 주제를 여러 편으로 이어서 정리한 연재물입니다. 글 머리말에 <code>series: "이름"</code>을 넣으면 자동으로 묶여요.</p>
+
+{% assign series_posts = site.posts | where_exp: "p", "p.series" %}
+{% assign groups = series_posts | group_by: "series" %}
+
+{% for g in groups %}
+  {% assign ordered = g.items | reverse %}
+  <section class="series-card">
+    <h2>📚 {{ g.name }} <small>({{ g.items.size }}편)</small></h2>
+    <ol>
+      {% for p in ordered %}
+        <li><a href="{{ p.url | relative_url }}">{{ p.title }}</a> <span class="post-date">{{ p.date | date: "%Y.%m.%d" }}</span></li>
+      {% endfor %}
+    </ol>
+  </section>
+{% endfor %}

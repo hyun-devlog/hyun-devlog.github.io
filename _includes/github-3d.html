@@ -1,0 +1,20 @@
+{% comment %}
+  GitHub 3D 잔디. .github/workflows/github-3d-contrib.yml 이 만든 SVG를 보여줍니다.
+  라이트/다크 모드에 따라 다른 이미지를 사용하고, 아직 생성 전이면 영역 전체를 숨깁니다.
+{% endcomment %}
+<section class="contrib-3d" id="contrib-3d">
+  <div class="section-head">
+    <h2>GitHub Contributions</h2>
+    <a href="https://github.com/{{ site.github_username }}" class="more">GitHub에서 보기 →</a>
+  </div>
+  <div class="contrib-frame">
+    <img class="only-light"
+         src="{{ '/profile-3d-contrib/profile-green-animate.svg' | relative_url }}"
+         alt="{{ site.github_username }}의 GitHub 기여 그래프 (3D)"
+         onerror="document.getElementById('contrib-3d').hidden = true">
+    <img class="only-dark"
+         src="{{ '/profile-3d-contrib/profile-night-green.svg' | relative_url }}"
+         alt="{{ site.github_username }}의 GitHub 기여 그래프 (3D, 다크)"
+         onerror="document.getElementById('contrib-3d').hidden = true">
+  </div>
+</section>

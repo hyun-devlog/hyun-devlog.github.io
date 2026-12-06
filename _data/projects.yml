@@ -1,0 +1,28 @@
+# 프로젝트 목록 — featured: true 인 항목은 홈 화면에도 노출됩니다
+# image 는 assets/img/ 에 넣고 경로를 적으세요 (없으면 이모지 썸네일)
+
+- title: "Study Log"
+  emoji: "📝"
+  period: "2026.12 ~"
+  summary: "GitHub Pages와 Jekyll로 직접 만든 공부 기록 블로그. 검색, 시리즈, 3D 잔디 연동."
+  stack: ["Jekyll", "HTML/CSS", "JavaScript", "GitHub Actions"]
+  github: "https://github.com/your-github-id/your-github-id.github.io"
+  demo: "https://your-github-id.github.io"
+  featured: true
+
+- title: "예약 관리 API 서버"
+  emoji: "🗓"
+  period: "2026.09 ~ 2026.11"
+  summary: "동시 예약 요청에서 생기는 중복 예약 문제를 비관적 락과 Redis 분산 락으로 해결."
+  stack: ["Spring Boot", "JPA", "MySQL", "Redis"]
+  github: "https://github.com/your-github-id/reservation-api"
+  post: "/posts/process-vs-thread/"   # 관련 트러블슈팅 글 (선택)
+  featured: true
+
+- title: "알고리즘 풀이 저장소"
+  emoji: "🧩"
+  period: "2026.03 ~"
+  summary: "백준·프로그래머스 풀이 300+ 문제. 유형별로 정리하고 회고 남기기."
+  stack: ["Java", "Python"]
+  github: "https://github.com/your-github-id/algorithm"
+  featured: true

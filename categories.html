@@ -1,0 +1,23 @@
+---
+title: Categories
+permalink: /categories/
+---
+{% assign groups = site.posts | group_by_exp: "p", "p.categories | first" | sort: "name" %}
+
+<ul class="cat-index">
+  {% for g in groups %}{% if g.name %}
+    <li><a href="#{{ g.name | replace: ' ', '-' }}">{{ g.name }}</a> <small>{{ g.items.size }}</small></li>
+  {% endif %}{% endfor %}
+</ul>
+
+{% for g in groups %}{% if g.name %}
+  <h2 class="section-title" id="{{ g.name | replace: ' ', '-' }}">{{ g.name }} <small>({{ g.items.size }})</small></h2>
+
+  {% assign subs = g.items | group_by_exp: "p", "p.categories[1]" %}
+  {% for s in subs %}
+    {% if s.name and s.name != "" %}
+      <h3 id="{{ s.name | replace: ' ', '-' }}">{{ s.name }} <small>({{ s.items.size }})</small></h3>
+    {% endif %}
+    {% include post-list.html posts=s.items %}
+  {% endfor %}
+{% endif %}{% endfor %}

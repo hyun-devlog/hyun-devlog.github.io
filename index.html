@@ -1,0 +1,86 @@
+---
+layout: default
+title: Home
+wide: true
+---
+{% assign me = site.data.profile %}
+{% assign avatar = me.avatar %}
+{% if avatar == nil or avatar == "" %}{% capture avatar %}https://github.com/{{ site.github_username }}.png?size=320{% endcapture %}{% endif %}
+
+<!-- ① 소개 -->
+<section class="intro">
+  <img class="avatar" src="{{ avatar }}" alt="{{ me.name }}" width="132" height="132">
+  <div class="intro-text">
+    <p class="intro-role">{{ me.role }}</p>
+    <h1>안녕하세요, <span class="accent">{{ me.name }}</span>입니다.</h1>
+    <p class="intro-headline">{{ me.headline }}</p>
+    <p class="intro-desc">{{ me.intro }}</p>
+    <div class="intro-links">
+      {% for l in me.links %}
+        <a class="btn{% if forloop.first %} btn-primary{% endif %}" href="{{ l.url }}">{% include icon.html name=l.icon %}{{ l.label }}</a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ② 숫자 -->
+{% assign til_posts = site.posts | where_exp: "p", "p.categories contains 'TIL'" %}
+{% assign deep_posts = site.posts | where_exp: "p", "p.categories[0] != 'TIL'" %}
+{% assign series_posts = site.posts | where_exp: "p", "p.series" | group_by: "series" %}
+<section class="stat-row">
+  <div class="stat"><strong>{{ deep_posts.size }}</strong><span>정리글</span></div>
+  <div class="stat"><strong>{{ til_posts.size }}</strong><span>TIL</span></div>
+  <div class="stat"><strong>{{ series_posts.size }}</strong><span>시리즈</span></div>
+  <div class="stat"><strong>{{ site.data.projects.size }}</strong><span>프로젝트</span></div>
+</section>
+
+<!-- ③ 기술 스택 -->
+<section>
+  <div class="section-head"><h2>Tech Stack</h2></div>
+  <div class="stack-grid">
+    {% for g in me.stack %}
+    <div class="stack-group">
+      <h3>{{ g.group }}</h3>
+      <div class="chips">{% for s in g.items %}<span class="chip">{{ s }}</span>{% endfor %}</div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ④ GitHub 3D 잔디 -->
+{% include github-3d.html %}
+
+<!-- ⑤ 대표 프로젝트 -->
+{% assign featured = site.data.projects | where: "featured", true %}
+{% if featured.size > 0 %}
+<section>
+  <div class="section-head">
+    <h2>Featured Projects</h2>
+    <a class="more" href="{{ '/projects/' | relative_url }}">전체 보기 →</a>
+  </div>
+  <div class="project-grid">
+    {% for p in featured limit: 3 %}{% include project-card.html project=p %}{% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- ⑥ 최근 글 -->
+<section>
+  <div class="section-head">
+    <h2>Recent Posts</h2>
+    <a class="more" href="{{ '/categories/' | relative_url }}">전체 보기 →</a>
+  </div>
+  <div class="post-grid">
+    {% for post in deep_posts limit: 4 %}{% include post-card.html post=post %}{% endfor %}
+  </div>
+</section>
+
+<!-- ⑦ 최근 TIL -->
+<section>
+  <div class="section-head">
+    <h2>Today I Learned</h2>
+    <a class="more" href="{{ '/til/' | relative_url }}">전체 보기 →</a>
+  </div>
+  {% assign recent_til = til_posts | slice: 0, 5 %}
+  {% include post-list.html posts=recent_til %}
+</section>

@@ -1,0 +1,22 @@
+{% assign p = include.project %}
+<article class="project-card">
+  <div class="project-thumb">
+    {% if p.image %}<img src="{{ p.image | relative_url }}" alt="{{ p.title }}">
+    {% else %}<span>{{ p.emoji | default: "🛠" }}</span>{% endif %}
+  </div>
+  <div class="project-body">
+    <div class="project-top">
+      <h3>{{ p.title }}</h3>
+      {% if p.period %}<span class="project-period">{{ p.period }}</span>{% endif %}
+    </div>
+    <p>{{ p.summary }}</p>
+    <div class="chips">
+      {% for s in p.stack %}<span class="chip">{{ s }}</span>{% endfor %}
+    </div>
+    <div class="project-links">
+      {% if p.github %}<a href="{{ p.github }}">{% include icon.html name="github" %} Code</a>{% endif %}
+      {% if p.demo %}<a href="{{ p.demo }}">{% include icon.html name="link" %} Demo</a>{% endif %}
+      {% if p.post %}<a href="{{ p.post | relative_url }}">{% include icon.html name="file" %} 회고 글</a>{% endif %}
+    </div>
+  </div>
+</article>

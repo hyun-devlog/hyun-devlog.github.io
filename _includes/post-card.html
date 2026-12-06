@@ -1,0 +1,8 @@
+{% assign post = include.post %}
+<a class="post-card" href="{{ post.url | relative_url }}">
+  <span class="post-card-cat">{{ post.categories | join: " › " }}</span>
+  <h3>{{ post.title }}</h3>
+  {% if post.description %}<p>{{ post.description }}</p>
+  {% else %}<p>{{ post.content | strip_html | strip_newlines | truncate: 90 }}</p>{% endif %}
+  <span class="post-card-meta">{{ post.date | date: "%Y.%m.%d" }}{% if post.series %} · 📚 {{ post.series }}{% endif %}</span>
+</a>

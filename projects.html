@@ -1,0 +1,10 @@
+---
+title: Projects
+permalink: /projects/
+wide: true
+---
+<p class="page-lead">직접 만들고 문제를 해결해 본 프로젝트들입니다. 항목은 <code>_data/projects.yml</code>에서 관리해요.</p>
+
+<div class="project-grid">
+  {% for p in site.data.projects %}{% include project-card.html project=p %}{% endfor %}
+</div>
