@@ -1,0 +1,32 @@
+<!-- 공부 기록 잔디: TIL + 정리글을 날짜별로 합쳐서 보여줍니다. (글을 쓰면 자동 반영, 따로 설정할 것 없음) -->
+<section class="study-cal" id="study-cal">
+  <div class="section-head">
+    <h2>{{ include.title | default: "공부 기록" }}</h2>
+    <a class="more" href="{{ '/archive/' | relative_url }}">모든 기록 →</a>
+  </div>
+
+  <div class="gh-panel cal-card">
+    <div class="gh-stats">
+      <div><strong data-s="total">-</strong><span>지난 1년 기록</span></div>
+      <div><strong data-s="days">-</strong><span>기록한 날</span></div>
+      <div><strong data-s="current">-</strong><span>현재 연속</span></div>
+      <div><strong data-s="longest">-</strong><span>최장 연속</span></div>
+    </div>
+    <div class="gh-cal-wrap"><div class="gh-cal cal-blue" data-cal></div></div>
+    <div class="gh-foot">
+      <span class="study-mix"><i class="dot til"></i>TIL <b data-s="til">0</b> <i class="dot post"></i>정리글 <b data-s="post">0</b></span>
+      <span class="gh-legend cal-blue">Less
+        <i class="lv0"></i><i class="lv1"></i><i class="lv2"></i><i class="lv3"></i><i class="lv4"></i>
+      More</span>
+    </div>
+
+    <div class="study-day" data-day hidden>
+      <p class="study-day-title" data-day-title></p>
+      <ul class="study-day-list" data-day-list></ul>
+    </div>
+  </div>
+
+  <script type="application/json" data-study>
+    [{% for p in site.posts %}{"d":{{ p.date | date: "%Y-%m-%d" | jsonify }},"t":{{ p.title | jsonify }},"u":{{ p.url | relative_url | jsonify }},"k":{% if p.categories contains "TIL" %}"til"{% else %}"post"{% endif %}}{% unless forloop.last %},{% endunless %}{% endfor %}]
+  </script>
+</section>

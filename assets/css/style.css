@@ -328,12 +328,6 @@ div.highlighter-rouge:hover .copy-btn { opacity: 1; }
 .search-input:focus { outline: 2px solid var(--accent); border-color: transparent; background: var(--bg); }
 mark { background: #ffe58a; color: #191f28; border-radius: 3px; padding: 0 1px; }
 
-/* ---------- TIL 잔디 (블로그 기록용) ---------- */
-.til-calendar { overflow-x: auto; margin: 20px 0 8px; padding: 16px; border: 1px solid var(--border); border-radius: 12px; }
-#til-grass { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 11px); gap: 3px; width: max-content; }
-#til-grass span { width: 11px; height: 11px; border-radius: 3px; background: var(--bg-soft); outline: 1px solid var(--border); outline-offset: -1px; }
-#til-grass span.on { background: #40c463; outline: 0; }
-#til-grass span.on2 { background: #216e39; outline: 0; }
 
 /* 모바일에서 3D 잔디가 너무 작아지지 않도록 가로 스크롤 */
 @media (max-width: 760px) {
@@ -392,4 +386,37 @@ mark { background: #ffe58a; color: #191f28; border-radius: 3px; padding: 0 1px; 
   .gh-panel[data-panel="cal"] { padding: 18px 16px 14px; }
   .gh-stats { grid-template-columns: repeat(2, 1fr); row-gap: 14px; }
   .gh-updated { display: none; }
+}
+
+/* =========================================================
+   공부 기록 잔디 (TIL + 정리글) — 블로그 포인트 색(파랑) 계열
+   ========================================================= */
+.cal-blue {
+  --gh-0: #ebedf0; --gh-1: #c6dcff; --gh-2: #8bb8ff; --gh-3: #4d94ff; --gh-4: #1b64da;
+}
+[data-theme="dark"] .cal-blue {
+  --gh-0: #1d2128; --gh-1: #13305c; --gh-2: #1d4c94; --gh-3: #2b6fd6; --gh-4: #5aa2ff;
+}
+.cal-card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); padding: 22px 24px 18px; }
+.cal-blue .gh-week i[data-d] { cursor: pointer; }
+.gh-week i.sel { outline: 2px solid var(--text); outline-offset: -1px; }
+
+.study-mix { display: inline-flex; align-items: center; gap: 6px; }
+.study-mix b { color: var(--text); font-weight: 700; margin-right: 8px; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
+.dot.til, .badge.til { background: #13b8a6; }
+.dot.post, .badge.post { background: var(--accent); }
+
+.study-day { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border); }
+.study-day-title { margin: 0 0 8px; font-weight: 600; font-size: .92rem; }
+.study-day-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.study-day-list li { display: flex; align-items: center; gap: 10px; font-size: .93rem; }
+.study-day-list a { color: var(--text); }
+.study-day-list a:hover { color: var(--accent); }
+.badge {
+  flex: none; font-size: .7rem; font-weight: 700; color: #fff;
+  padding: 1px 8px; border-radius: 999px; letter-spacing: .02em;
+}
+@media (max-width: 760px) {
+  .cal-card { padding: 18px 16px 14px; }
 }

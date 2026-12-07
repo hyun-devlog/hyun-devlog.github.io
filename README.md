@@ -39,6 +39,15 @@ GitHub Pages + Jekyll로 만든 공부 기록 블로그입니다. 별도 빌드 
 > 비공개 저장소 기여도까지 포함하려면 개인 액세스 토큰(PAT)을 저장소 Secret으로 등록하고 워크플로의 `GITHUB_TOKEN` 값을 그 Secret으로 바꾸세요.
 > 다른 스타일을 쓰고 싶으면 `_includes/github-3d.html`의 파일 이름을 `profile-season-animate.svg`, `profile-night-rainbow.svg` 등으로 바꾸면 됩니다.
 
+## 공부 기록 잔디 (TIL + 정리글)
+
+홈과 TIL 페이지에 **내가 쓴 글로 채워지는 잔디**가 있습니다. GitHub 잔디(초록)와 구분되게 블로그 색(파랑)으로 표시돼요.
+
+- `_posts/`에 글을 쓰면 **자동으로 반영**됩니다. (따로 설정할 것 없음)
+- 하루에 쓴 글 수만큼 진해져요. (1개 → 4개 이상)
+- 칸을 누르면 그날 쓴 TIL·정리글 목록이 아래에 나와요.
+- 색은 `assets/css/style.css`의 `.cal-blue` 값(`--gh-0` ~ `--gh-4`)에서 바꿀 수 있어요.
+
 ## 글 쓰는 법
 
 `_posts/` 폴더에 `YYYY-MM-DD-영문-제목.md` 파일을 만듭니다. 템플릿은 `_templates/`에 있습니다.

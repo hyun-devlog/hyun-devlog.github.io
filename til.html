@@ -6,11 +6,7 @@ permalink: /til/
 
 {% assign til_posts = site.posts | where_exp: "p", "p.categories contains 'TIL'" %}
 
-<div class="til-calendar" aria-label="최근 1년 기록">
-  {% assign til_dates = "" %}
-  {% for p in til_posts %}{% capture til_dates %}{{ til_dates }}{{ p.date | date: "%Y-%m-%d" }},{% endcapture %}{% endfor %}
-  <div id="til-grass" data-dates="{{ til_dates }}"></div>
-</div>
+{% include study-calendar.html title="공부 기록 (TIL + 정리글)" %}
 
 {% assign by_month = til_posts | group_by_exp: "p", "p.date | date: '%Y년 %m월'" %}
 {% for m in by_month %}
