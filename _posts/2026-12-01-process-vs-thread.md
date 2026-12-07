@@ -1,10 +1,10 @@
 ---
-title: "[OS] 프로세스와 스레드의 차이"
-date: 2026-12-01 21:00:00 +0900
-categories: [CS, 운영체제]
+title: "[AUTOSAR] 프로세스와 스레드의 차이"
+date: 2026-12-07 20:45:00 +0900
+categories: [차량 SW]
 description: "메모리 구조 관점에서 본 프로세스와 스레드, 그리고 스레드가 Stack만 따로 갖는 이유"
-tags: [process, thread, 동시성]
-series: "운영체제 정리"
+tags: [차량 SW, AUTOSAR]
+series: "AUTOSAR 공부 기록"
 ---
 
 ## 배경 / 왜 공부했나
