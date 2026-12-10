@@ -10,6 +10,15 @@
   demo: "https://hyun-devlog.github.io/"
   featured: true
 
+- title: "diagnostic-codes-study"
+  emoji: "🗓"
+  period: "2026.12 ~"
+  summary: "POST Code와 DTC(Diagnostic Trouble Code)를 비교하는 프로젝트"
+  stack: ["C", "C++"]
+  github: "https://github.com/hyun-devlog/diagnostic-codes-study"
+  # post: "/posts/process-vs-thread/"   # 관련 트러블슈팅 글 (선택)
+  featured: true
+
 - title: "mini-sdv"
   emoji: "🗓"
   period: "2026.12 ~"
