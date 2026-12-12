@@ -63,10 +63,10 @@ void preOrder(int here) {
     if(visited[here] == 0) {
         visited[here] = 1; 
         cout << here << ' ';
-        if(adj[here].size() == 1) postOrder(adj[here][0]); 
+        if(adj[here].size() == 1) preOrder(adj[here][0]); 
         if(adj[here].size() == 2){ 
-            postOrder(adj[here][0]);
-            postOrder(adj[here][1]);
+            preOrder(adj[here][0]);
+            preOrder(adj[here][1]);
         }
     }
 }
