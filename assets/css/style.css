@@ -457,3 +457,42 @@ mark { background: #ffe58a; color: #191f28; border-radius: 3px; padding: 0 1px; 
   .month-grid { grid-template-columns: repeat(7, minmax(30px, 1fr)); }
   .month { flex: 1 0 100%; }
 }
+
+/* =========================================================
+   활동 기록 (공부 기록 / GitHub / 3D 탭)
+   ========================================================= */
+.activity .section-head { align-items: center; }
+
+/* 카드 윗줄: 왼쪽 안내 문구, 오른쪽 작은 전환 버튼 */
+.cal-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.cal-top .study-since { margin: 0; }
+.seg-sm .seg-btn { padding: 2px 11px; font-size: .78rem; }
+
+/* GitHub 탭 */
+.gh-since::before { content: ""; }
+.gh-since a { color: var(--text-2); font-weight: 600; }
+.gh-card .gh-stats { margin-bottom: 22px; }
+
+/* 사용 언어 비율 */
+.lang { margin-bottom: 22px; }
+.lang-title { margin: 0 0 8px; font-size: .85rem; font-weight: 600; }
+.lang-title span { color: var(--muted); font-weight: 400; margin-left: 6px; font-size: .78rem; }
+.lang-bar { display: flex; height: 8px; border-radius: 999px; overflow: hidden; background: var(--bg-soft); gap: 2px; }
+.lang-bar span { display: block; min-width: 3px; }
+.lang-legend { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .82rem; color: var(--muted); }
+.lang-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.lang-legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.lang-legend b { color: var(--text); font-weight: 600; }
+
+/* 날짜별 커밋 저장소 */
+.badge.repo { background: #2da44e; min-width: 62px; text-align: center; }
+.badge.etc { background: var(--muted); min-width: 62px; text-align: center; }
+.study-day-list li.muted { display: flex; align-items: center; gap: 10px; font-size: .88rem; }
+
+/* 3D 탭 */
+.activity .contrib-frame { border-radius: var(--radius); }
+
+@media (max-width: 760px) {
+  .activity .section-head { flex-wrap: wrap; gap: 10px; }
+  .cal-top { flex-wrap: wrap; }
+}

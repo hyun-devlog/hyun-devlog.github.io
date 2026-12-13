@@ -281,47 +281,61 @@
     for (var i = span.length - 1; i >= 0; i--) { if (span[i].c) { showDay(span[i].d); break; } }
   });
 
-  // ---------- GitHub 실제 잔디 (캘린더 + 3D) ----------
-  var gh = document.getElementById('gh-contrib');
-  if (gh) {
-    var tabs = gh.querySelectorAll('.seg-btn');
-    var panels = gh.querySelectorAll('.gh-panel');
-    var has = { cal: false, '3d': false };
+  // ---------- 활동 기록: 공부 기록 / GitHub / 3D 탭 ----------
+  var act = document.getElementById('activity');
+  if (act) {
+    var tabBtns = act.querySelectorAll('[data-tab]');
+    var tabPanels = act.querySelectorAll('[data-tab-panel]');
+    var tabBar = act.querySelector('[data-tabs]');
+    var available = { study: !act.querySelector('.study-cal[hidden]'), github: false, '3d': false };
+    var saved = null;
+    try { saved = localStorage.getItem('activity-tab'); } catch (e) {}
 
-    function show(view) {
-      tabs.forEach(function (t) { t.classList.toggle('active', t.dataset.view === view); });
-      panels.forEach(function (p) { p.hidden = p.dataset.panel !== view; });
+    function showTab(name, remember) {
+      tabBtns.forEach(function (b) { b.classList.toggle('active', b.dataset.tab === name); });
+      tabPanels.forEach(function (p) {
+        p.hidden = p.dataset.tabPanel !== name;
+        // 숨겨진 채로 그려진 잔디는 보일 때 최근 날짜(오른쪽 끝)로 스크롤
+        if (!p.hidden) p.querySelectorAll('.gh-cal-wrap').forEach(function (w) { w.scrollLeft = w.scrollWidth; });
+      });
+      if (remember) { try { localStorage.setItem('activity-tab', name); } catch (e) {} }
     }
-    function settle() {
-      if (!has.cal && !has['3d']) return;            // 둘 다 없으면 계속 숨김
-      gh.hidden = false;
-      gh.querySelector('.seg').hidden = !(has.cal && has['3d']);
-      show(has.cal ? 'cal' : '3d');
+    function refreshTabs() {
+      var visible = [];
+      tabBtns.forEach(function (b) { b.hidden = !available[b.dataset.tab]; if (!b.hidden) visible.push(b.dataset.tab); });
+      tabBar.hidden = visible.length < 2;                // 탭이 하나뿐이면 버튼 숨김
+      act.hidden = visible.length === 0;
+      var current = act.querySelector('[data-tab].active');
+      var want = (saved && available[saved]) ? saved : (current && available[current.dataset.tab] ? current.dataset.tab : visible[0]);
+      if (want) showTab(want, false);
     }
-    tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.dataset.view); }); });
+    tabBtns.forEach(function (b) { b.addEventListener('click', function () { showTab(b.dataset.tab, true); }); });
+    refreshTabs();
 
     // 3D 이미지가 실제로 있는지 확인
-    var imgs = gh.querySelectorAll('.contrib-frame img');
+    var imgs = act.querySelectorAll('.contrib-frame img');
     var probe = new Image();
     probe.onload = function () {
-      imgs[0].src = gh.dataset.svgLight; imgs[1].src = gh.dataset.svgDark;
-      has['3d'] = true; settle();
+      imgs[0].src = act.dataset.svgLight; imgs[1].src = act.dataset.svgDark;
+      available['3d'] = true; refreshTabs();
     };
-    probe.src = gh.dataset.svgLight;
+    probe.src = act.dataset.svgLight;
 
-    // 캘린더 데이터
-    fetch(gh.dataset.json, { cache: 'no-cache' })
+    // GitHub 데이터
+    fetch(act.dataset.json, { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (data) { renderGitHub(data); has.cal = true; settle(); })
+      .then(function (data) { renderGitHub(data); available.github = true; refreshTabs(); })
       .catch(function () { /* 아직 데이터 없음 */ });
   }
 
   function renderGitHub(data) {
+    var WDK = ['일', '월', '화', '수', '목', '금', '토'];
+    var repos = data.repos || {};
     var days = (data.days || []).map(function (x) {
       return { d: x.d, c: x.c, l: x.l, tip: x.d.replace(/-/g, '.') + ' · ' + (x.c ? x.c + '회 기여' : '기여 없음') };
     });
     var st = streaks(days);
-    var set = function (k, v) { var el = gh.querySelector('[data-stat="' + k + '"]'); if (el) el.textContent = v; };
+    var set = function (k, v) { var el = act.querySelector('[data-stat="' + k + '"]'); if (el) el.textContent = v; };
     set('total', fmt(data.total || 0) + '회');
     set('current', st.current + '일');
     set('longest', st.longest + '일');
@@ -330,6 +344,66 @@
       var u = new Date(data.updatedAt);
       set('updated', '· ' + (u.getMonth() + 1) + '월 ' + u.getDate() + '일 갱신');
     }
-    drawCalendar(document.getElementById('gh-cal'), days);
+
+    // 사용 언어 비율 막대 (상위 5개 + 기타)
+    var langs = data.languages || [];
+    if (langs.length) {
+      var top = langs.slice(0, 5), rest = langs.slice(5);
+      var restPct = Math.round(rest.reduce(function (a, l) { return a + l.pct; }, 0) * 10) / 10;
+      if (restPct > 0) top.push({ name: '기타', color: null, pct: restPct });
+      var bar = act.querySelector('[data-lang-bar]');
+      var legend = act.querySelector('[data-lang-legend]');
+      bar.innerHTML = top.map(function (l) {
+        return '<span style="width:' + l.pct + '%;background:' + safeColor(l.color) + '" title="' + escHtml(l.name) + ' ' + l.pct + '%"></span>';
+      }).join('');
+      legend.innerHTML = top.map(function (l) {
+        return '<li><i style="background:' + safeColor(l.color) + '"></i><b>' + escHtml(l.name) + '</b> ' + l.pct + '%</li>';
+      }).join('');
+      act.querySelector('[data-lang]').hidden = false;
+    }
+
+    var cal = document.getElementById('gh-cal');
+    drawCalendar(cal, days);
+
+    // 날짜를 누르면 그날 커밋한 저장소
+    var box = act.querySelector('[data-gh-day]');
+    var title = act.querySelector('[data-gh-day-title]');
+    var list = act.querySelector('[data-gh-day-list]');
+    var byDate = {};
+    days.forEach(function (x) { byDate[x.d] = x.c; });
+    function showDay(key) {
+      cal.querySelectorAll('.sel').forEach(function (x) { x.classList.remove('sel'); });
+      var cell = cal.querySelector('[data-d="' + key + '"]');
+      if (cell) cell.classList.add('sel');
+      var dt = new Date(key + 'T00:00:00');
+      var total = byDate[key] || 0;
+      var rs = repos[key] || [];
+      var commits = rs.reduce(function (a, r) { return a + r.c; }, 0);
+      title.textContent = (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일 ' + WDK[dt.getDay()] + '요일' +
+        (total ? ' · ' + total + '회 기여' : ' · 기여 없음');
+      var html = rs.map(function (r) {
+        return '<li><span class="badge repo">커밋 ' + r.c + '</span><a href="' + escHtml(r.u) + '">' + escHtml(r.n) + '</a></li>';
+      }).join('');
+      if (total > commits) {
+        html += '<li class="muted"><span class="badge etc">기타 ' + (total - commits) + '</span>' +
+                (rs.length ? '이슈 · PR · 비공개 저장소 활동 등' : '저장소별 정보가 아직 없어요 (다음 갱신 때 반영)') + '</li>';
+      }
+      if (!total) html = '<li class="muted">이날은 쉬어갔어요 🌙</li>';
+      list.innerHTML = html;
+      box.hidden = false;
+    }
+    cal.addEventListener('click', function (e) {
+      var c = e.target.closest('[data-d]');
+      if (c) showDay(c.dataset.d);
+    });
+    for (var i = days.length - 1; i >= 0; i--) { if (days[i].c) { showDay(days[i].d); break; } }
+  }
+
+  function safeColor(c) { return /^#[0-9a-f]{3,8}$/i.test(c || '') ? c : 'var(--muted)'; }
+
+  function escHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
   }
 })();

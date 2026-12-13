@@ -37,7 +37,7 @@ GitHub Pages + Jekyll로 만든 공부 기록 블로그입니다. 별도 빌드 
 3. 몇 분 뒤 홈에 3D 잔디가 나타납니다. (생성 전에는 해당 영역이 자동으로 숨겨져요)
 
 > 비공개 저장소 기여도까지 포함하려면 개인 액세스 토큰(PAT)을 저장소 Secret으로 등록하고 워크플로의 `GITHUB_TOKEN` 값을 그 Secret으로 바꾸세요.
-> 다른 스타일을 쓰고 싶으면 `_includes/github-3d.html`의 파일 이름을 `profile-season-animate.svg`, `profile-night-rainbow.svg` 등으로 바꾸면 됩니다.
+> 다른 스타일을 쓰고 싶으면 `_includes/activity.html`의 SVG 파일 이름(`profile-green-animate.svg`, `profile-night-green.svg`)을 `profile-season-animate.svg`, `profile-night-rainbow.svg` 등으로 바꾸면 됩니다.
 
 ## 공부 기록 잔디 (TIL + 정리글)
 

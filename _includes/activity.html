@@ -1,0 +1,71 @@
+<!-- 활동 기록: 공부 기록 / GitHub / 3D 를 탭 하나로 묶은 홈 섹션
+     - 공부 기록: _posts 의 TIL + 정리글 (글을 쓰면 자동 반영)
+     - GitHub, 3D: .github/workflows/github-3d-contrib.yml 이 매일 만드는 데이터
+       (데이터가 아직 없으면 해당 탭은 자동으로 숨겨집니다) -->
+<section class="activity" id="activity"
+         data-json="{{ '/assets/data/github-contributions.json' | relative_url }}"
+         data-svg-light="{{ '/profile-3d-contrib/profile-green-animate.svg' | relative_url }}"
+         data-svg-dark="{{ '/profile-3d-contrib/profile-night-green.svg' | relative_url }}">
+  <div class="section-head">
+    <h2>활동 기록</h2>
+    <div class="seg" role="tablist" aria-label="기록 종류" data-tabs>
+      <button class="seg-btn active" role="tab" data-tab="study">공부 기록</button>
+      <button class="seg-btn" role="tab" data-tab="github" hidden>GitHub</button>
+      <button class="seg-btn" role="tab" data-tab="3d" hidden>3D</button>
+    </div>
+  </div>
+
+  <!-- ① 공부 기록 -->
+  <div data-tab-panel="study">
+    {% include study-calendar.html embed=true %}
+  </div>
+
+  <!-- ② GitHub -->
+  <div data-tab-panel="github" hidden>
+    <div class="cal-card gh-card">
+      <div class="cal-top">
+        <p class="study-since gh-since">
+          <a href="https://github.com/{{ site.github_username }}">@{{ site.github_username }}</a>
+          <span data-stat="updated"></span>
+        </p>
+      </div>
+
+      <div class="gh-stats">
+        <div><strong data-stat="total">-</strong><span>지난 1년 기여</span></div>
+        <div><strong data-stat="current">-</strong><span>현재 연속</span></div>
+        <div><strong data-stat="longest">-</strong><span>최장 연속</span></div>
+        <div><strong data-stat="best">-</strong><span>하루 최다</span></div>
+      </div>
+
+      <!-- 사용 언어 비율 -->
+      <div class="lang" data-lang hidden>
+        <p class="lang-title">사용 언어 <span>공개 저장소 코드 기준</span></p>
+        <div class="lang-bar" data-lang-bar></div>
+        <ul class="lang-legend" data-lang-legend></ul>
+      </div>
+
+      <div class="gh-cal-wrap"><div class="gh-cal" id="gh-cal"></div></div>
+
+      <!-- 날짜를 누르면 그날 커밋한 저장소 -->
+      <div class="study-day" data-gh-day hidden>
+        <p class="study-day-title" data-gh-day-title></p>
+        <ul class="study-day-list" data-gh-day-list></ul>
+      </div>
+
+      <div class="gh-foot">
+        <span class="muted">칸을 누르면 그날 커밋한 저장소가 보여요</span>
+        <span class="gh-legend">Less
+          <i class="lv0"></i><i class="lv1"></i><i class="lv2"></i><i class="lv3"></i><i class="lv4"></i>
+        More</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ③ 3D -->
+  <div data-tab-panel="3d" hidden>
+    <div class="contrib-frame">
+      <img class="only-light" alt="GitHub 기여 그래프 (3D)">
+      <img class="only-dark" alt="GitHub 기여 그래프 (3D, 다크)">
+    </div>
+  </div>
+</section>

@@ -1,5 +1,5 @@
 # 매일 내 GitHub 잔디 데이터를 가져와서
-#   1) assets/data/github-contributions.json  → 홈의 잔디 캘린더
+#   1) assets/data/github-contributions.json  → 홈의 잔디 캘린더 + 날짜별 커밋 저장소 + 사용 언어
 #   2) profile-3d-contrib/*.svg               → 홈의 3D 잔디
 # 를 만들어 커밋합니다.
 # 처음 한 번은 Actions 탭 → "GitHub Contributions" → Run workflow 로 직접 실행하세요.
@@ -54,6 +54,59 @@ jobs:
                                    "THIRD_QUARTILE":3,"FOURTH_QUARTILE":4}[.contributionLevel]) } ]
                 }' > assets/data/github-contributions.json
           echo "total: $(jq .total assets/data/github-contributions.json)"
+
+      # ①-2 날짜별 커밋 저장소 + 사용 언어 비율 (실패해도 캘린더는 그대로 유지)
+      - name: Fetch repositories and languages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LOGIN: ${{ github.repository_owner }}
+        run: |
+          gh api graphql -f login="$LOGIN" -f query='
+            query($login: String!) {
+              user(login: $login) {
+                contributionsCollection {
+                  commitContributionsByRepository(maxRepositories: 100) {
+                    repository { name url isPrivate }
+                    contributions(first: 100, orderBy: {field: OCCURRED_AT, direction: DESC}) {
+                      nodes { occurredAt commitCount }
+                    }
+                  }
+                }
+                repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
+                  nodes {
+                    languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
+                      edges { size node { name color } }
+                    }
+                  }
+                }
+              }
+            }' > /tmp/extra.json || echo '{}' > /tmp/extra.json
+
+          jq --slurpfile x /tmp/extra.json '
+            ($x[0].data.user // {}) as $u
+            # 날짜별 커밋 저장소: { "YYYY-MM-DD": [ {n: 저장소, u: 주소, c: 커밋 수} ] }
+            | ([ ($u.contributionsCollection.commitContributionsByRepository // [])[]
+                 | select(.repository.isPrivate | not)
+                 | .repository as $r
+                 | .contributions.nodes[]
+                 | { d: ((.occurredAt | sub("\\.[0-9]+"; "") | fromdateiso8601) + 43200 | strftime("%Y-%m-%d")),
+                     n: $r.name, u: $r.url, c: .commitCount } ]
+               | group_by(.d)
+               | map({ key: .[0].d, value: (map({n, u, c}) | sort_by(-.c)) })
+               | from_entries) as $byday
+            # 사용 언어 비율 (공개 저장소 코드 크기 기준)
+            | ([ ($u.repositories.nodes // [])[] | .languages.edges[]
+                 | { name: .node.name, color: .node.color, size } ]
+               | group_by(.name)
+               | map({ name: .[0].name, color: .[0].color, size: (map(.size) | add) })
+               | sort_by(-.size)) as $langs
+            | ($langs | map(.size) | add // 0) as $total
+            | .repos = $byday
+            | .languages = [ $langs[] | { name, color,
+                               pct: (if $total > 0 then ((.size * 1000 / $total) | round) / 10 else 0 end) } ]
+          ' assets/data/github-contributions.json > /tmp/merged.json \
+          && mv /tmp/merged.json assets/data/github-contributions.json
+          echo "repos days: $(jq '.repos | length' assets/data/github-contributions.json), languages: $(jq -c '[.languages[].name]' assets/data/github-contributions.json)"
 
       # ② 3D 잔디 SVG
       - uses: yoshi389111/github-profile-3d-contrib@0.7.1

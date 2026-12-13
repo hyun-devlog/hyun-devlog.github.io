@@ -47,13 +47,10 @@ wide: true
   </div>
 </section>
 
-<!-- ④ 공부 기록 잔디 (TIL + 정리글) -->
-{% include study-calendar.html %}
+<!-- ④ 활동 기록 (공부 기록 / GitHub / 3D 탭) -->
+{% include activity.html %}
 
-<!-- ⑤ GitHub 잔디 (캘린더 + 3D) -->
-{% include github-contrib.html %}
-
-<!-- ⑥ 대표 프로젝트 -->
+<!-- ⑤ 대표 프로젝트 -->
 {% assign featured = site.data.projects | where: "featured", true %}
 {% if featured.size > 0 %}
 <section>
@@ -67,7 +64,7 @@ wide: true
 </section>
 {% endif %}
 
-<!-- ⑦ 최근 글 -->
+<!-- ⑥ 최근 글 -->
 <section>
   <div class="section-head">
     <h2>Recent Posts</h2>
@@ -78,7 +75,7 @@ wide: true
   </div>
 </section>
 
-<!-- ⑧ 최근 TIL -->
+<!-- ⑦ 최근 TIL -->
 <section>
   <div class="section-head">
     <h2>Today I Learned</h2>
