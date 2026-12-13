@@ -150,7 +150,8 @@
       for (var k = 0; k < 7; k++) {
         var c = wk[k];
         if (!c) { html += '<i class="empty"></i>'; continue; }
-        html += '<i class="lv' + (c.l || 0) + '" data-d="' + c.d + '" title="' + c.tip + '"></i>';
+        html += '<i class="lv' + (c.l || 0) + (c.pre ? ' pre' : '') + '"' +
+                (c.pre ? '' : ' data-d="' + c.d + '"') + ' title="' + c.tip + '"></i>';
       }
       html += '</div>';
     });
@@ -163,67 +164,121 @@
 
   // ---------- 공부 기록 잔디 (TIL + 정리글) ----------
   document.querySelectorAll('.study-cal').forEach(function (box) {
-    var raw = box.querySelector('[data-study]');
     var posts = [];
-    try { posts = JSON.parse(raw.textContent); } catch (e) { return; }
+    try { posts = JSON.parse(box.querySelector('[data-study]').textContent); } catch (e) { return; }
+    if (!posts.length) { box.hidden = true; return; }
 
-    // 날짜별로 묶기
     var byDay = {};
     posts.forEach(function (p) { (byDay[p.d] = byDay[p.d] || []).push(p); });
+    var levelOf = function (n) { return Math.min(n, 4); };
+    var WD = ['일', '월', '화', '수', '목', '금', '토'];
 
-    // 오늘까지 최근 1년(+이번 주 앞부분)
+    // 기간: 시작일(설정값 또는 첫 글) ~ 오늘
     var today = new Date(); today.setHours(0, 0, 0, 0);
-    var start = new Date(today); start.setDate(start.getDate() - 364);
-    var days = [], total = 0, til = 0, post = 0;
-    for (var d = new Date(start); d <= today; d.setDate(d.getDate() + 1)) {
-      var key = ymd(d), list = byDay[key] || [];
-      var t = list.filter(function (x) { return x.k === 'til'; }).length;
-      var n = list.length;
-      total += n; til += t; post += n - t;
-      days.push({
-        d: key, c: n, l: Math.min(n, 4),
-        tip: key.replace(/-/g, '.') + ' · ' + (n ? '기록 ' + n + '개' : '기록 없음')
-      });
-    }
+    var firstPost = posts.reduce(function (m, p) { return p.d < m ? p.d : m; }, posts[0].d);
+    var startKey = /^\d{4}-\d{2}-\d{2}$/.test(box.dataset.start || '') ? box.dataset.start : firstPost;
+    if (firstPost < startKey) startKey = firstPost;
+    var start = new Date(startKey + 'T00:00:00');
 
-    var st = streaks(days);
+    // 시작일부터 오늘까지 통계
+    var span = [], total = 0, til = 0;
+    for (var d = new Date(start); d <= today; d.setDate(d.getDate() + 1)) {
+      var list = byDay[ymd(d)] || [];
+      span.push({ d: ymd(d), c: list.length });
+      total += list.length;
+      til += list.filter(function (x) { return x.k === 'til'; }).length;
+    }
+    var st = streaks(span);
     var set = function (k, v) { var el = box.querySelector('[data-s="' + k + '"]'); if (el) el.textContent = v; };
+    set('since', startKey.replace(/-/g, '.') + '부터 · ' + span.length + '일째 기록 중');
     set('total', fmt(total) + '개');
-    set('days', st.active + '일');
+    set('rate', Math.round(st.active / Math.max(span.length, 1) * 100) + '%');
     set('current', st.current + '일');
     set('longest', st.longest + '일');
     set('til', til);
-    set('post', post);
+    set('post', total - til);
 
-    var cal = box.querySelector('[data-cal]');
-    drawCalendar(cal, days);
+    var tipOf = function (key, n) { return key.replace(/-/g, '.') + ' · ' + (n ? '기록 ' + n + '개' : '기록 없음'); };
+
+    // ① 월별 보기: 시작한 달 ~ 이번 달 (최근 3개월)
+    var monthWrap = box.querySelector('[data-view-panel="month"]');
+    function drawMonths() {
+      var html = '';
+      var m = new Date(today.getFullYear(), today.getMonth() - 2, 1);
+      var startMonth = new Date(start.getFullYear(), start.getMonth(), 1);
+      if (m < startMonth) m = startMonth;
+      for (; m <= today; m = new Date(m.getFullYear(), m.getMonth() + 1, 1)) {
+        html += '<div class="month"><p class="month-title">' + m.getFullYear() + '년 ' + (m.getMonth() + 1) + '월</p><div class="month-grid">';
+        WD.forEach(function (w) { html += '<span class="wd">' + w + '</span>'; });
+        for (var b = 0; b < m.getDay(); b++) html += '<span></span>';
+        var last = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
+        for (var day = 1; day <= last; day++) {
+          var dt = new Date(m.getFullYear(), m.getMonth(), day), key = ymd(dt);
+          var n = (byDay[key] || []).length;
+          if (dt > today) { html += '<i class="future">' + day + '</i>'; continue; }
+          if (dt < start) { html += '<i class="pre" title="시작 전">' + day + '</i>'; continue; }
+          html += '<i class="lv' + levelOf(n) + (key === ymd(today) ? ' today' : '') +
+                  '" data-d="' + key + '" title="' + tipOf(key, n) + '">' + day + '</i>';
+        }
+        html += '</div></div>';
+      }
+      monthWrap.innerHTML = html;
+      requestAnimationFrame(function () { monthWrap.scrollLeft = monthWrap.scrollWidth; });
+    }
+
+    // ② 1년 보기: 최근 1년, 시작 전 날짜는 흐리게
+    var yearCal = box.querySelector('[data-cal]');
+    function drawYear() {
+      var days = [];
+      var from = new Date(today); from.setDate(from.getDate() - 364);
+      for (var d = new Date(from); d <= today; d.setDate(d.getDate() + 1)) {
+        var key = ymd(d), n = (byDay[key] || []).length, pre = d < start;
+        days.push({ d: key, c: n, l: levelOf(n), pre: pre, tip: pre ? key.replace(/-/g, '.') + ' · 시작 전' : tipOf(key, n) });
+      }
+      drawCalendar(yearCal, days);
+    }
 
     // 날짜를 누르면 그날 쓴 글 목록
     var dayBox = box.querySelector('[data-day]');
     var dayTitle = box.querySelector('[data-day-title]');
     var dayList = box.querySelector('[data-day-list]');
+    var selected = null;
     function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
     function showDay(key) {
+      selected = key;
       var list = byDay[key] || [];
       var dt = new Date(key + 'T00:00:00');
-      cal.querySelectorAll('i.sel').forEach(function (x) { x.classList.remove('sel'); });
-      var cell = cal.querySelector('i[data-d="' + key + '"]');
-      if (cell) cell.classList.add('sel');
-      dayTitle.textContent = (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일 ' +
-        ['일', '월', '화', '수', '목', '금', '토'][dt.getDay()] + '요일' +
+      box.querySelectorAll('i.sel').forEach(function (x) { x.classList.remove('sel'); });
+      box.querySelectorAll('i[data-d="' + key + '"]').forEach(function (x) { x.classList.add('sel'); });
+      dayTitle.textContent = (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일 ' + WD[dt.getDay()] + '요일' +
         (list.length ? ' · ' + list.length + '개 기록' : ' · 기록 없음');
-      dayList.innerHTML = list.map(function (p) {
+      dayList.innerHTML = list.length ? list.map(function (p) {
         return '<li><span class="badge ' + p.k + '">' + (p.k === 'til' ? 'TIL' : '정리글') + '</span>' +
                '<a href="' + p.u + '">' + esc(p.t) + '</a></li>';
-      }).join('');
+      }).join('') : '<li class="muted">이날은 쉬어갔어요 🌙</li>';
       dayBox.hidden = false;
     }
-    cal.addEventListener('click', function (e) {
+    box.addEventListener('click', function (e) {
       var c = e.target.closest('i[data-d]');
       if (c) showDay(c.dataset.d);
     });
+
+    // 보기 전환 (auto: 시작 후 6개월 전까지는 월별)
+    var tabs = box.querySelectorAll('.seg-btn[data-mode]');
+    function setMode(mode) {
+      tabs.forEach(function (t) { t.classList.toggle('active', t.dataset.mode === mode); });
+      box.querySelectorAll('[data-view-panel]').forEach(function (p) { p.hidden = p.dataset.viewPanel !== mode; });
+      box.classList.toggle('is-month', mode === 'month');
+      if (mode === 'month') drawMonths(); else drawYear();
+      if (selected) showDay(selected);
+    }
+    tabs.forEach(function (t) { t.addEventListener('click', function () { setMode(t.dataset.mode); }); });
+    var mode = box.dataset.view;
+    if (mode !== 'month' && mode !== 'year') mode = span.length < 183 ? 'month' : 'year';
+    setMode(mode);
+
     // 처음엔 가장 최근에 기록한 날을 보여줌
-    for (var i = days.length - 1; i >= 0; i--) { if (days[i].c) { showDay(days[i].d); break; } }
+    for (var i = span.length - 1; i >= 0; i--) { if (span[i].c) { showDay(span[i].d); break; } }
   });
 
   // ---------- GitHub 실제 잔디 (캘린더 + 3D) ----------
