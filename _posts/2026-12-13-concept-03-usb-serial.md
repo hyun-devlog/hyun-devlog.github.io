@@ -119,6 +119,7 @@ USB 장치는 열겨 과정에서 VID, PID, 장치 클래스 등의 정보를 �
 - BOOT 버튼을 누른다 (BOOT0 Pin = 1)
 - RST 버튼을 누른다 (Chip이 Reset되고, 이 순간 BOOT0 값을 읽는다. (1이니까 Bootloader))
 - BOOT 버튼을 뗀다 (BOOT0 Pin = 0, 이미 읽은 뒤)
+
 → 버튼 2개가 결국 Pin 2개(BOOT0 Pin, RESET Pin)를 움직인 것과 동일 
 
 - USB-Serial 변환 칩에는 TX/RX 외에도 DTR, RTS 등의 모뎀 제어 신호 Pin이 제공되는 경우가 있다. PC의 애플리케이션은 이러한 신호의 상태를 제어할 수 있다.
