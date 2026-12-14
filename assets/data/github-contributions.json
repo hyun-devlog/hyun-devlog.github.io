@@ -1,7 +1,7 @@
 {
   "user": "hyun-devlog",
-  "updatedAt": "2026-12-13T05:47:35Z",
-  "total": 157,
+  "updatedAt": "2026-12-14T05:24:16Z",
+  "total": 175,
   "days": [
     {
       "d": "2025-12-14",
@@ -1721,7 +1721,7 @@
     {
       "d": "2026-11-22",
       "c": 18,
-      "l": 4
+      "l": 3
     },
     {
       "d": "2026-11-23",
@@ -1751,17 +1751,17 @@
     {
       "d": "2026-11-28",
       "c": 12,
-      "l": 3
+      "l": 2
     },
     {
       "d": "2026-11-29",
       "c": 10,
-      "l": 3
+      "l": 2
     },
     {
       "d": "2026-11-30",
       "c": 9,
-      "l": 3
+      "l": 2
     },
     {
       "d": "2026-12-01",
@@ -1776,7 +1776,7 @@
     {
       "d": "2026-12-03",
       "c": 5,
-      "l": 2
+      "l": 1
     },
     {
       "d": "2026-12-04",
@@ -1786,22 +1786,22 @@
     {
       "d": "2026-12-05",
       "c": 18,
-      "l": 4
+      "l": 3
     },
     {
       "d": "2026-12-06",
       "c": 16,
-      "l": 4
+      "l": 3
     },
     {
       "d": "2026-12-07",
       "c": 5,
-      "l": 2
+      "l": 1
     },
     {
       "d": "2026-12-08",
       "c": 9,
-      "l": 3
+      "l": 2
     },
     {
       "d": "2026-12-09",
@@ -1811,7 +1811,7 @@
     {
       "d": "2026-12-10",
       "c": 5,
-      "l": 2
+      "l": 1
     },
     {
       "d": "2026-12-11",
@@ -1821,12 +1821,278 @@
     {
       "d": "2026-12-12",
       "c": 13,
-      "l": 4
+      "l": 2
     },
     {
       "d": "2026-12-13",
-      "c": 9,
-      "l": 3
+      "c": 27,
+      "l": 4
+    },
+    {
+      "d": "2026-12-14",
+      "c": 0,
+      "l": 0
+    }
+  ],
+  "repos": {
+    "2026-11-21": [
+      {
+        "n": "ros2-autocar",
+        "u": "https://github.com/hyun-devlog/ros2-autocar",
+        "c": 1
+      }
+    ],
+    "2026-11-22": [
+      {
+        "n": "ros2-autocar",
+        "u": "https://github.com/hyun-devlog/ros2-autocar",
+        "c": 17
+      }
+    ],
+    "2026-11-23": [
+      {
+        "n": "ros2-autocar",
+        "u": "https://github.com/hyun-devlog/ros2-autocar",
+        "c": 5
+      },
+      {
+        "n": "mini-ros2",
+        "u": "https://github.com/hyun-devlog/mini-ros2",
+        "c": 1
+      }
+    ],
+    "2026-11-26": [
+      {
+        "n": "ros2-autocar",
+        "u": "https://github.com/hyun-devlog/ros2-autocar",
+        "c": 3
+      }
+    ],
+    "2026-11-27": [
+      {
+        "n": "ros2-autocar",
+        "u": "https://github.com/hyun-devlog/ros2-autocar",
+        "c": 1
+      }
+    ],
+    "2026-11-28": [
+      {
+        "n": "cpp_coding_test",
+        "u": "https://github.com/hyun-devlog/cpp_coding_test",
+        "c": 5
+      },
+      {
+        "n": "stm32-sensor-ecu-diagnostics",
+        "u": "https://github.com/hyun-devlog/stm32-sensor-ecu-diagnostics",
+        "c": 2
+      },
+      {
+        "n": "ros2-autocar",
+        "u": "https://github.com/hyun-devlog/ros2-autocar",
+        "c": 1
+      }
+    ],
+    "2026-11-29": [
+      {
+        "n": "mini-ros2",
+        "u": "https://github.com/hyun-devlog/mini-ros2",
+        "c": 8
+      },
+      {
+        "n": "stm32-sensor-ecu-diagnostics",
+        "u": "https://github.com/hyun-devlog/stm32-sensor-ecu-diagnostics",
+        "c": 1
+      },
+      {
+        "n": "cpp_coding_test",
+        "u": "https://github.com/hyun-devlog/cpp_coding_test",
+        "c": 1
+      }
+    ],
+    "2026-11-30": [
+      {
+        "n": "stm32-sensor-ecu-diagnostics",
+        "u": "https://github.com/hyun-devlog/stm32-sensor-ecu-diagnostics",
+        "c": 9
+      }
+    ],
+    "2026-12-01": [
+      {
+        "n": "mini-ros2",
+        "u": "https://github.com/hyun-devlog/mini-ros2",
+        "c": 2
+      }
+    ],
+    "2026-12-02": [
+      {
+        "n": "mini-ros2",
+        "u": "https://github.com/hyun-devlog/mini-ros2",
+        "c": 4
+      }
+    ],
+    "2026-12-03": [
+      {
+        "n": "mini-ros2",
+        "u": "https://github.com/hyun-devlog/mini-ros2",
+        "c": 5
+      }
+    ],
+    "2026-12-04": [
+      {
+        "n": "mini-ros2",
+        "u": "https://github.com/hyun-devlog/mini-ros2",
+        "c": 1
+      }
+    ],
+    "2026-12-05": [
+      {
+        "n": "stm32-sensor-ecu-diagnostics",
+        "u": "https://github.com/hyun-devlog/stm32-sensor-ecu-diagnostics",
+        "c": 10
+      },
+      {
+        "n": "mini-sdv",
+        "u": "https://github.com/hyun-devlog/mini-sdv",
+        "c": 6
+      },
+      {
+        "n": "automotive-diag-common",
+        "u": "https://github.com/hyun-devlog/automotive-diag-common",
+        "c": 2
+      }
+    ],
+    "2026-12-06": [
+      {
+        "n": "hyun-devlog.github.io",
+        "u": "https://github.com/hyun-devlog/hyun-devlog.github.io",
+        "c": 9
+      },
+      {
+        "n": "automotive-diag-common",
+        "u": "https://github.com/hyun-devlog/automotive-diag-common",
+        "c": 6
+      }
+    ],
+    "2026-12-07": [
+      {
+        "n": "hyun-devlog.github.io",
+        "u": "https://github.com/hyun-devlog/hyun-devlog.github.io",
+        "c": 5
+      }
+    ],
+    "2026-12-08": [
+      {
+        "n": "hyun-devlog.github.io",
+        "u": "https://github.com/hyun-devlog/hyun-devlog.github.io",
+        "c": 9
+      }
+    ],
+    "2026-12-09": [
+      {
+        "n": "hyun-devlog.github.io",
+        "u": "https://github.com/hyun-devlog/hyun-devlog.github.io",
+        "c": 2
+      }
+    ],
+    "2026-12-10": [
+      {
+        "n": "hyun-devlog.github.io",
+        "u": "https://github.com/hyun-devlog/hyun-devlog.github.io",
+        "c": 2
+      },
+      {
+        "n": "diagnostic-codes-study",
+        "u": "https://github.com/hyun-devlog/diagnostic-codes-study",
+        "c": 2
+      }
+    ],
+    "2026-12-11": [
+      {
+        "n": "hyun-devlog.github.io",
+        "u": "https://github.com/hyun-devlog/hyun-devlog.github.io",
+        "c": 1
+      }
+    ],
+    "2026-12-12": [
+      {
+        "n": "hyun-devlog.github.io",
+        "u": "https://github.com/hyun-devlog/hyun-devlog.github.io",
+        "c": 11
+      },
+      {
+        "n": "diagnostic-codes-study",
+        "u": "https://github.com/hyun-devlog/diagnostic-codes-study",
+        "c": 2
+      }
+    ],
+    "2026-12-13": [
+      {
+        "n": "hyun-devlog.github.io",
+        "u": "https://github.com/hyun-devlog/hyun-devlog.github.io",
+        "c": 15
+      },
+      {
+        "n": "diagnostic-codes-study",
+        "u": "https://github.com/hyun-devlog/diagnostic-codes-study",
+        "c": 12
+      }
+    ]
+  },
+  "languages": [
+    {
+      "name": "C",
+      "color": "#555555",
+      "pct": 97.6
+    },
+    {
+      "name": "C++",
+      "color": "#f34b7d",
+      "pct": 1
+    },
+    {
+      "name": "CMake",
+      "color": "#DA3434",
+      "pct": 0.3
+    },
+    {
+      "name": "Assembly",
+      "color": "#6E4C13",
+      "pct": 0.2
+    },
+    {
+      "name": "Python",
+      "color": "#3572A5",
+      "pct": 0.2
+    },
+    {
+      "name": "CSS",
+      "color": "#663399",
+      "pct": 0.2
+    },
+    {
+      "name": "HTML",
+      "color": "#e34c26",
+      "pct": 0.2
+    },
+    {
+      "name": "JavaScript",
+      "color": "#f1e05a",
+      "pct": 0.1
+    },
+    {
+      "name": "Linker Script",
+      "color": null,
+      "pct": 0.1
+    },
+    {
+      "name": "Shell",
+      "color": "#89e051",
+      "pct": 0
+    },
+    {
+      "name": "Ruby",
+      "color": "#701516",
+      "pct": 0
     }
   ]
 }
