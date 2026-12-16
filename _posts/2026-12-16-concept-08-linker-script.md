@@ -1,5 +1,5 @@
 ---
-title: "[개념 노트] 07. Endian과 Byte Ordering"
+title: "[개념 노트] 08. Linker Script"
 date: 2026-12-16 14:20:00 +0900
 categories: [차량 SW, TIL]
 description: "STM32 펌웨어의 Flash·RAM 배치를 정하는 Linker Script를 읽고, DTC 저장 영역을 어디에 둘지 생각"
