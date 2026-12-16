@@ -1,5 +1,5 @@
 ---
-title: "[개념 노트] 03. UEFI 부팅 단계 (SEC → PEI → DXE → BDS)"
+title: "[개념 노트] 04. UEFI 부팅 단계 (SEC → PEI → DXE → BDS)"
 date: 2026-12-15 20:30:00 +0900
 categories: [차량 SW, TIL]
 description: "PC 전원을 켰을 때 UEFI 펌웨어가 거치는 단계와, STM32·Raspberry Pi 5의 부팅 과정 비교"
