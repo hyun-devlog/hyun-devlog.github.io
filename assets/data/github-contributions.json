@@ -1,7 +1,7 @@
 {
   "user": "hyun-devlog",
-  "updatedAt": "2026-12-16T07:15:33Z",
-  "total": 190,
+  "updatedAt": "2026-12-16T22:27:38Z",
+  "total": 194,
   "days": [
     {
       "d": "2025-12-14",
@@ -1840,8 +1840,8 @@
     },
     {
       "d": "2026-12-16",
-      "c": 6,
-      "l": 1
+      "c": 10,
+      "l": 2
     }
   ],
   "repos": {
@@ -2070,7 +2070,7 @@
       {
         "n": "hyun-devlog.github.io",
         "u": "https://github.com/hyun-devlog/hyun-devlog.github.io",
-        "c": 6
+        "c": 10
       }
     ]
   },
