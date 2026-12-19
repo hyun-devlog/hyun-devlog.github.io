@@ -1,7 +1,7 @@
 {
   "user": "hyun-devlog",
-  "updatedAt": "2026-12-18T19:23:59Z",
-  "total": 208,
+  "updatedAt": "2026-12-19T18:58:20Z",
+  "total": 213,
   "days": [
     {
       "d": "2025-12-14",
@@ -1852,6 +1852,11 @@
       "d": "2026-12-18",
       "c": 5,
       "l": 1
+    },
+    {
+      "d": "2026-12-19",
+      "c": 5,
+      "l": 1
     }
   ],
   "repos": {
@@ -2106,53 +2111,65 @@
         "u": "https://github.com/hyun-devlog/diagnostic-codes-study",
         "c": 2
       }
+    ],
+    "2026-12-19": [
+      {
+        "n": "hyun-devlog.github.io",
+        "u": "https://github.com/hyun-devlog/hyun-devlog.github.io",
+        "c": 2
+      },
+      {
+        "n": "stm32-uds-diagnostics",
+        "u": "https://github.com/hyun-devlog/stm32-uds-diagnostics",
+        "c": 2
+      }
     ]
   },
   "languages": [
     {
       "name": "C",
       "color": "#555555",
-      "pct": 97.6
-    },
-    {
-      "name": "C++",
-      "color": "#f34b7d",
-      "pct": 1
-    },
-    {
-      "name": "CMake",
-      "color": "#DA3434",
-      "pct": 0.3
+      "pct": 97.1
     },
     {
       "name": "Assembly",
       "color": "#6E4C13",
+      "pct": 2.4
+    },
+    {
+      "name": "CMake",
+      "color": "#DA3434",
+      "pct": 0.2
+    },
+    {
+      "name": "C++",
+      "color": "#f34b7d",
       "pct": 0.2
     },
     {
       "name": "Python",
       "color": "#3572A5",
-      "pct": 0.2
-    },
-    {
-      "name": "CSS",
-      "color": "#663399",
-      "pct": 0.2
-    },
-    {
-      "name": "HTML",
-      "color": "#e34c26",
-      "pct": 0.2
-    },
-    {
-      "name": "JavaScript",
-      "color": "#f1e05a",
-      "pct": 0.1
+      "pct": 0
     },
     {
       "name": "Linker Script",
       "color": null,
-      "pct": 0.1
+      "pct": 0
+    },
+    {
+      "name": "CSS",
+      "color": "#663399",
+      "pct": 0
+    },
+    {
+      "name": "HTML",
+      "color": "#e34c26",
+      "pct": 0
+    },
+    {
+      "name": "JavaScript",
+      "color": "#f1e05a",
+      "pct": 0
     },
     {
       "name": "Shell",
