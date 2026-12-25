@@ -1,6 +1,15 @@
 # 프로젝트 목록 — featured: true 인 항목은 홈 화면에도 노출됩니다
 # image 는 assets/img/ 에 넣고 경로를 적으세요 (없으면 이모지 썸네일)
 
+- title: "stm32-uds-diagnostics"
+  emoji: "🗓"
+  period: "2026.12 ~"
+  summary: "STM32F407 기반의 UDS 진단 ECU(파워 윈도우) 와 Raspberry Pi 5 기반의 진단기 및 진단 게이트웨이를 구현 프로젝트"
+  stack: ["C++", "C", "NUCLEO-G0B1RE", "Easy Module Shield"]
+  github: "https://github.com/hyun-devlog/stm32-uds-diagnostics"
+  # post: "/posts/process-vs-thread/"   # 관련 트러블슈팅 글 (선택)
+  featured: true
+
 - title: "Study Log"
   emoji: "📝"
   period: "2026.12 ~"
@@ -10,50 +19,14 @@
   demo: "https://hyun-devlog.github.io/"
   featured: true
 
-- title: "diagnostic-codes-study"
-  emoji: "🗓"
-  period: "2026.12 ~"
-  summary: "POST Code와 DTC(Diagnostic Trouble Code)를 비교하는 프로젝트"
-  stack: ["C", "C++"]
-  github: "https://github.com/hyun-devlog/diagnostic-codes-study"
-  # post: "/posts/process-vs-thread/"   # 관련 트러블슈팅 글 (선택)
-  featured: true
-
-- title: "mini-sdv"
-  emoji: "🗓"
-  period: "2026.12 ~"
-  summary: ""
-  stack: ["C", "C++"]
-  github: "https://github.com/hyun-devlog/mini-sdv"
-  # post: "/posts/process-vs-thread/"   # 관련 트러블슈팅 글 (선택)
-  featured: true
-
-- title: "stm32-sensor-ecu-diagnostics"
-  emoji: "🗓"
-  period: "2026.11 ~"
-  summary: "STM32G0B1 기반 센서 ECU 진단 시스템으로 센서의 이상 상태를 감지하여 Diagnostic Trouble Code(DTC)로 관리하고, PC-Based Diagnostic Tester를 통해 UDS(Unified Diagnostic Services) 기반 진단 기능을 제공하는 프로젝트"
-  stack: ["C++", "C", "NUCLEO-G0B1RE", "Easy Module Shield"]
-  github: "https://github.com/hyun-devlog/stm32-sensor-ecu-diagnostics"
-  # post: "/posts/process-vs-thread/"   # 관련 트러블슈팅 글 (선택)
-  featured: true
-
-- title: "mini-ros2"
-  emoji: "🗓"
-  period: "2026.11 ~"
-  summary: "C++17과 POSIX 소켓을 기반으로 ROS 2의 핵심 아키텍처 및 내부 동작 원리를 직접 구현하는 프로젝트"
-  stack: ["C++", "Python", "CMake"]
-  github: "https://github.com/hyun-devlog/mini-ros2"
-  # post: "/posts/process-vs-thread/"   # 관련 트러블슈팅 글 (선택)
-  featured: true
-
-- title: "ros2-autocar"
-  emoji: "🗓"
-  period: "2026.11 ~"
-  summary: "ROS 2 기반 이동 로봇의 상태를 모니터링하고, 이상 발생 시 주행을 제한하거나 정지 명령을 전달하며, 장애 유형에 따라 정의된 코드를 출력하는 프로젝트"
-  stack: ["C++", "Raspberry Pi 5", "ROS2", "STM32F407", "LD19"]
-  github: "https://github.com/hyun-devlog/mini-sdv"
-  # post: "/posts/process-vs-thread/"   # 관련 트러블슈팅 글 (선택)
-  featured: true
+# - title: "diagnostic-codes-study"
+#   emoji: "🗓"
+#   period: "2026.12 ~"
+#   summary: "POST Code와 DTC(Diagnostic Trouble Code)를 비교하는 프로젝트"
+#   stack: ["C", "C++"]
+#   github: "https://github.com/hyun-devlog/diagnostic-codes-study"
+#   # post: "/posts/process-vs-thread/"   # 관련 트러블슈팅 글 (선택)
+#   featured: true
 
 # - title: "알고리즘 풀이 저장소"
 #   emoji: "🧩"
