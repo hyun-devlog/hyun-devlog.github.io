@@ -25,6 +25,17 @@ MCU 레지스터 제어부터 CAN 통신, UDS 진단까지 직접 구현하고, 
 
 ## 대표 프로젝트
 
+### 🔎 mini-uds
+
+STM32F407 MCU의 내부 온도를 CAN 통신을 통해 진단하는 UDS ECU와 Raspberry Pi에서 실행되는 진단기를 구현하는 프로젝트입니다. C++17을 기반으로 개발합니다.
+
+- 저장소: [github.com/{{ site.github_username }}/mini-uds](https://github.com/{{ site.github_username }}/mini-uds)
+{% if project_posts.size > 0 %}- 개발 기록:
+{% for p in project_posts %}  - [{{ p.title }}]({{ p.url | relative_url }})
+{% endfor %}{% endif %}
+
+[전체 프로젝트 보기 →]({{ '/projects/' | relative_url }})
+
 ### 🚗 stm32-uds-diagnostics
 
 STM32 기반 **UDS 진단 ECU(파워 윈도우)**와 Raspberry Pi 5 기반 **진단기 및 진단 게이트웨이**를 직접 구현하는 프로젝트입니다.

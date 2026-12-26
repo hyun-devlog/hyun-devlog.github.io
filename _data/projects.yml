@@ -1,11 +1,20 @@
 # 프로젝트 목록 — featured: true 인 항목은 홈 화면에도 노출됩니다
 # image 는 assets/img/ 에 넣고 경로를 적으세요 (없으면 이모지 썸네일)
 
+- title: "mini-uds"
+  emoji: "🌡️"
+  period: "2026.12 ~"
+  summary: "STM32F407의 칩 온도를 CAN으로 읽고 과열 고장을 기록하는 작은 UDS ECU와 Raspberry Pi 진단기. 진단 로직을 하드웨어와 분리해 PC에서 먼저 테스트하는 C++17 프로젝트."
+  stack: ["C++17", "UDS", "CAN", "SocketCAN", "STM32F407", "Raspberry Pi 5"]
+  github: "https://github.com/hyun-devlog/mini-uds"
+  # post: "/posts/process-vs-thread/"   # 관련 트러블슈팅 글 (선택)
+  featured: true
+
 - title: "stm32-uds-diagnostics"
   emoji: "🗓"
   period: "2026.12 ~"
   summary: "STM32F407 기반의 UDS 진단 ECU(파워 윈도우) 와 Raspberry Pi 5 기반의 진단기 및 진단 게이트웨이를 구현 프로젝트"
-  stack: ["C++", "C", "NUCLEO-G0B1RE", "Easy Module Shield"]
+  stack: ["C++", "C", "UDS", "CAN", "SocketCAN", "STM32F407", "Raspberry Pi 5"]
   github: "https://github.com/hyun-devlog/stm32-uds-diagnostics"
   # post: "/posts/process-vs-thread/"   # 관련 트러블슈팅 글 (선택)
   featured: true

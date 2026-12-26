@@ -13,7 +13,8 @@ avatar: ""
 
 links:
   - { label: "GitHub",  url: "https://github.com/hyun-devlog", icon: "github" }
-  - { label: "대표 프로젝트", url: "https://github.com/hyun-devlog/stm32-uds-diagnostics", icon: "link" }
+  - { label: "MINI UDS 구현 해보기", url: "https://github.com/hyun-devlog/stm32-uds-diagnostics", icon: "link" }
+  - { label: STM 32 UDS 진단 프로젝트", url: "https://github.com/hyun-devlog/stm32-uds-diagnostics", icon: "link" }
   # - { label: "Email",   url: "mailto:you@example.com",           icon: "mail" }
   # - { label: "LinkedIn", url: "https://linkedin.com/in/...",   icon: "link" }
   # - { label: "이력서",    url: "/assets/resume.pdf",             icon: "file" }
