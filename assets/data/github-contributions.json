@@ -1,7 +1,7 @@
 {
   "user": "hyun-devlog",
-  "updatedAt": "2026-12-25T20:21:15Z",
-  "total": 268,
+  "updatedAt": "2026-12-26T19:14:11Z",
+  "total": 293,
   "days": [
     {
       "d": "2025-12-21",
@@ -1852,6 +1852,11 @@
       "d": "2026-12-25",
       "c": 14,
       "l": 3
+    },
+    {
+      "d": "2026-12-26",
+      "c": 25,
+      "l": 4
     }
   ],
   "repos": {
@@ -2190,6 +2195,23 @@
         "u": "https://github.com/hyun-devlog/hyun-devlog.github.io",
         "c": 6
       }
+    ],
+    "2026-12-26": [
+      {
+        "n": "stm32-uds-diagnostics",
+        "u": "https://github.com/hyun-devlog/stm32-uds-diagnostics",
+        "c": 11
+      },
+      {
+        "n": "hyun-devlog.github.io",
+        "u": "https://github.com/hyun-devlog/hyun-devlog.github.io",
+        "c": 7
+      },
+      {
+        "n": "mini-uds",
+        "u": "https://github.com/hyun-devlog/mini-uds",
+        "c": 4
+      }
     ]
   },
   "languages": [
@@ -2204,13 +2226,13 @@
       "pct": 2.3
     },
     {
-      "name": "CMake",
-      "color": "#DA3434",
+      "name": "C++",
+      "color": "#f34b7d",
       "pct": 0.2
     },
     {
-      "name": "C++",
-      "color": "#f34b7d",
+      "name": "CMake",
+      "color": "#DA3434",
       "pct": 0.2
     },
     {
