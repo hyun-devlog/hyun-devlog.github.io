@@ -23,7 +23,7 @@ stack:
   - group: "Language"
     items: ["C", "C++"]
   - group: "Board"
-    items: ["STM32 (NUCLEO)", "Raspberry Pi 5"]
+    items: ["STM32", "Raspberry Pi 5"]
   - group: "Protocol"
     items: ["CAN", "ISO-TP", "UDS", "UART"]
   - group: "Tools"
