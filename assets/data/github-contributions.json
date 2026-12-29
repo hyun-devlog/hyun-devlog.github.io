@@ -1,7 +1,7 @@
 {
   "user": "hyun-devlog",
-  "updatedAt": "2026-12-27T19:20:36Z",
-  "total": 322,
+  "updatedAt": "2026-12-29T00:00:22Z",
+  "total": 340,
   "days": [
     {
       "d": "2025-12-28",
@@ -1827,6 +1827,16 @@
       "d": "2026-12-27",
       "c": 29,
       "l": 4
+    },
+    {
+      "d": "2026-12-28",
+      "c": 18,
+      "l": 3
+    },
+    {
+      "d": "2026-12-29",
+      "c": 0,
+      "l": 0
     }
   ],
   "repos": {
@@ -1944,11 +1954,6 @@
         "n": "stm32-sensor-ecu-diagnostics",
         "u": "https://github.com/hyun-devlog/stm32-sensor-ecu-diagnostics",
         "c": 10
-      },
-      {
-        "n": "mini-sdv",
-        "u": "https://github.com/hyun-devlog/mini-sdv",
-        "c": 6
       },
       {
         "n": "automotive-diag-common",
@@ -2198,6 +2203,23 @@
         "n": "mini-uds",
         "u": "https://github.com/hyun-devlog/mini-uds",
         "c": 7
+      }
+    ],
+    "2026-12-28": [
+      {
+        "n": "mini-uds",
+        "u": "https://github.com/hyun-devlog/mini-uds",
+        "c": 10
+      },
+      {
+        "n": "hyun-devlog.github.io",
+        "u": "https://github.com/hyun-devlog/hyun-devlog.github.io",
+        "c": 4
+      },
+      {
+        "n": "stm32-uds-diagnostics",
+        "u": "https://github.com/hyun-devlog/stm32-uds-diagnostics",
+        "c": 3
       }
     ]
   },
