@@ -1,7 +1,7 @@
 {
   "user": "hyun-devlog",
-  "updatedAt": "2026-12-30T23:41:48Z",
-  "total": 363,
+  "updatedAt": "2026-12-31T21:08:51Z",
+  "total": 394,
   "days": [
     {
       "d": "2025-12-28",
@@ -1811,7 +1811,7 @@
     {
       "d": "2026-12-24",
       "c": 15,
-      "l": 3
+      "l": 2
     },
     {
       "d": "2026-12-25",
@@ -1835,13 +1835,18 @@
     },
     {
       "d": "2026-12-29",
-      "c": 22,
+      "c": 23,
       "l": 4
     },
     {
       "d": "2026-12-30",
       "c": 1,
       "l": 1
+    },
+    {
+      "d": "2026-12-31",
+      "c": 30,
+      "l": 4
     }
   ],
   "repos": {
@@ -2236,7 +2241,7 @@
       {
         "n": "stm32-uds-diagnostics",
         "u": "https://github.com/hyun-devlog/stm32-uds-diagnostics",
-        "c": 5
+        "c": 6
       },
       {
         "n": "hyun-devlog.github.io",
@@ -2249,6 +2254,23 @@
         "n": "hyun-devlog.github.io",
         "u": "https://github.com/hyun-devlog/hyun-devlog.github.io",
         "c": 1
+      }
+    ],
+    "2026-12-31": [
+      {
+        "n": "stm32-uds-diagnostics",
+        "u": "https://github.com/hyun-devlog/stm32-uds-diagnostics",
+        "c": 15
+      },
+      {
+        "n": "mini-uds",
+        "u": "https://github.com/hyun-devlog/mini-uds",
+        "c": 4
+      },
+      {
+        "n": "hyun-devlog.github.io",
+        "u": "https://github.com/hyun-devlog/hyun-devlog.github.io",
+        "c": 3
       }
     ]
   },
