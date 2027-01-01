@@ -1,7 +1,7 @@
 ---
 title: "[MCU] Register로 Peripheral 제어하기"
 date: 2026-12-20 08:35:00 +0900
-categories: [차량 SW]
+categories: [차량 SW, TIL]
 description: "Peripheral 내부의 레지스터 개념과 MCU 매뉴얼을 참고해 C 포인터로 레지스터 값을 읽고 쓰는 방법 정리"
 tags: [차량 SW, MCU, Peripheral]
 series: "MCU 프로그래밍 공부 기록"

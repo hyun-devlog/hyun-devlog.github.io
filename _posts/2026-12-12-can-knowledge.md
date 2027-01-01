@@ -1,7 +1,7 @@
 ---
 title: "[CAN] CAN과 전반적인 지식"
 date: 2026-12-12 15:31:00 +0900
-categories: [차량 SW]
+categories: [차량 SW, TIL]
 description: "CAN 통신과 전반적인 지식"
 tags: [차량 SW, CAN]
 series: "CAN 통신 공부 기록"

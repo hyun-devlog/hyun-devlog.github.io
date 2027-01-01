@@ -1,7 +1,7 @@
 ---
 title: "[MCU] 드라이버 SW를 사용하더라도 MCU 내부 동작을 이해해야 하는 이유"
 date: 2026-12-21 09:50:00 +0900
-categories: [차량 SW]
+categories: [차량 SW, TIL]
 description: "드라이버 SW의 내부 동작 원리와 디버깅, 미지원 기능 활용, 성능 최적화 측면에서 MCU 내부 동작을 이해해야 하는 이유 정리"
 tags: [차량 SW, MCU, STM32]
 series: "MCU 프로그래밍 공부 기록"

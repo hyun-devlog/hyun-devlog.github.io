@@ -1,7 +1,7 @@
 ---
 title: "[리눅스] 가상 메모리: MMU와 TLB, 페이지 폴트, Demand Paging, top의 VIRT와 RES"
-date: 2027-01-01 00:00:00 +0900
-categories: [리눅스 커널]
+date: 2027-01-01 11:20:00 +0900
+categories: [리눅스 커널, TIL]
 description: "CPU의 가상 주소 접근 과정, MMU와 TLB, 주소 변환 실패 및 접근 권한 위반으로 발생하는 폴트, Demand Paging을 통한 물리 메모리 할당, top의 VIRT와 RES 정리"
 tags: [리눅스, 리눅스 커널, 가상 메모리, ARM, MMU]
 series: "ARM과 리눅스 커널 공부 기록"

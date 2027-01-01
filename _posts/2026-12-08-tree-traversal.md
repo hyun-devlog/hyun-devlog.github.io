@@ -1,7 +1,7 @@
 ---
 title: "[Coding Test] Tree Traversal"
 date: 2026-12-08 21:30:00 +0900
-categories: [Algorithm, Coding Test]
+categories: [Algorithm, Coding Test, TIL]
 description: "트리순회, 후위순회, 전위순회, 중위순회"
 tags: [Algorithm, Coding Test, C++]
 series: "코딩테스트 준비"

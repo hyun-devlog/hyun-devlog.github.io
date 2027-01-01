@@ -1,7 +1,7 @@
 ---
 title: "[MCU] 레지스터 비트 필드와 매뉴얼 읽을 때 주의할 점"
 date: 2026-12-20 09:50:00 +0900
-categories: [차량 SW]
+categories: [차량 SW, TIL]
 description: "레지스터를 비트 필드 단위로 해석하는 방법과 MCU 매뉴얼에서 놓치기 쉬운 읽기/쓰기 속성, 특수 비트 필드 및 쓰기 보호 정리"
 tags: [차량 SW, MCU]
 series: "MCU 프로그래밍 공부 기록"

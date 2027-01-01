@@ -1,7 +1,7 @@
 ---
 title: "[UDS] DTC Snapshot Data(Freeze Frame)와 Extended Data"
 date: 2026-12-27 09:50:00 +0900
-categories: [차량 SW]
+categories: [차량 SW, TIL]
 description: "고장 발생 시점의 상태 정보를 기록하는 Snapshot Data와 고장 이력 및 통계 정보를 관리하는 Extended Data의 개념, 각 데이터의 Record Number 정의 및 활용 방식 정리"
 tags: [차량 SW, UDS, DTC, AUTOSAR]
 series: "UDS 진단통신"

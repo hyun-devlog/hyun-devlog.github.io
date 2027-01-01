@@ -1,7 +1,7 @@
 ---
 title: "[리프로그래밍] MCU에 SW가 다운로드되는 원리 (메모리 주소, Erase & Program, Flash API)"
 date: 2026-12-31 07:50:00 +0900
-categories: [차량 SW]
+categories: [차량 SW, TIL]
 description: "진단통신으로 SW를 업데이트하기 전에 알아야 할 배경: 빌드와 HEX 파일, Flash와 RAM, 디버거 다운로드, 메모리 주소, Flash Erase 후 Program, Flash 제어 API와 부트로더"
 tags: [차량 SW, MCU, 리프로그래밍, 부트로더]
 series: "차량 SW 업데이트 공부 기록"

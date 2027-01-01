@@ -1,7 +1,7 @@
 ---
 title: "[MCU] MCU란?"
 date: 2026-12-09 21:47:00 +0900
-categories: [차량 SW]
+categories: [차량 SW, TIL]
 description: "MCU 개념 소개"
 tags: [차량 SW, MCU]
 series: "MCU 프로그래밍 공부 기록"

@@ -1,7 +1,7 @@
 ---
 title: "[UDS] 진단통신 개요"
 date: 2026-12-12 14:24:00 +0900
-categories: [차량 SW]
+categories: [차량 SW, TIL]
 description: "진단통신의 등장 배경과 개요"
 tags: [차량 SW, UDS]
 series: "UDS 진단통신"

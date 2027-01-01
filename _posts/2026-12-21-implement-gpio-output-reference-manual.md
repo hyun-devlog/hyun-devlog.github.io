@@ -1,7 +1,7 @@
 ---
 title: "[MCU] 레퍼런스 매뉴얼을 활용한 GPIO 출력 구현 (STM32)"
 date: 2026-12-21 07:50:00 +0900
-categories: [차량 SW]
+categories: [차량 SW, TIL]
 description: "STM32 레퍼런스 매뉴얼을 기반으로 GPIO 레지스터의 비트 필드와 주소(Base Address + Offset)를 확인하고, LED 점멸 구현 과정 및 ATmega128과의 차이점 정리"
 tags: [차량 SW, MCU, GPIO, STM32]
 series: "MCU 프로그래밍 공부 기록"

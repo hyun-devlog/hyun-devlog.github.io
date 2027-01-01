@@ -1,7 +1,7 @@
 ---
 title: "[CAN] Overview & The Origins of CAN"
 date: 2026-12-09 19:47:00 +0900
-categories: [차량 SW]
+categories: [차량 SW, TIL]
 description: "CAN 통신 등장 배경 및 개요"
 tags: [차량 SW, CAN]
 series: "CAN 통신 공부 기록"

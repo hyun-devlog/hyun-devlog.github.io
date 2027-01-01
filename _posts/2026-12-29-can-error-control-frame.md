@@ -1,7 +1,7 @@
 ---
 title: "[CAN] 에러 처리: Error Active / Passive / Bus Off, Error Frame 및 5가지 에러 유형"
 date: 2026-12-29 09:50:00 +0900
-categories: [차량 SW]
+categories: [차량 SW, TIL]
 description: "CAN의 에러 처리 메커니즘(TEC, REC, 에러 상태 전환), Bit Stuffing과 Active/Passive Error Frame, Bit/Stuff/CRC/ACK/Form Error 및 Bus Off 대응 방식 정리"
 tags: [차량 SW, CAN]
 series: "CAN 통신 공부 기록"

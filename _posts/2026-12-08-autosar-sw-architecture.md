@@ -1,7 +1,7 @@
 ---
 title: "[AUTOSAR] Software Architecture"
 date: 2026-12-08 21:55:00 +0900
-categories: [차량 SW]
+categories: [차량 SW, TIL]
 description: "Software Architecture: BSW, ASW, RTE"
 tags: [차량 SW, AUTOSAR]
 series: "AUTOSAR 공부 기록"

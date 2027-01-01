@@ -1,7 +1,7 @@
 ---
 title: "[UDS] DTC Status Byte (8비트의 의미)"
 date: 2026-12-27 08:50:00 +0900
-categories: [차량 SW]
+categories: [차량 SW, TIL]
 description: "DTC Status Byte를 구성하는 8개 비트(testFailed, pendingDTC, confirmedDTC 등)의 의미와 Operation Cycle 및 ClearDiagnosticInformation에 따른 상태 전이 정리"
 tags: [차량 SW, UDS, DTC]
 series: "UDS 진단통신"

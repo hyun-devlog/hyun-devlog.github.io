@@ -1,7 +1,7 @@
 ---
 title: "[Coding Test] Adjacency Matrix & Adjacency List"
 date: 2026-12-07 23:33:00 +0900
-categories: [Algorithm, Coding Test]
+categories: [Algorithm, Coding Test, TIL]
 description: "인접 행렬과 인접 리스트"
 tags: [Algorithm, Coding Test, C++]
 series: "코딩테스트 준비"

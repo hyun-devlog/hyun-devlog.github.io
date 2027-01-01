@@ -1,7 +1,7 @@
 ---
 title: "[MCU] 디버거를 활용한 레지스터 값 확인 (STM32CubeIDE)"
 date: 2026-12-22 07:50:00 +0900
-categories: [차량 SW]
+categories: [차량 SW, TIL]
 description: "STM32CubeIDE의 SFRs 창과 브레이크포인트를 활용하여 HAL API 실행 전후의 GPIO 레지스터 값을 확인하고, Peripheral 설정 및 제어 동작을 검증하는 방법 정리"
 tags: [차량 SW, MCU, STM32, 디버깅]
 series: "MCU 프로그래밍 공부 기록"

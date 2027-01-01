@@ -1,7 +1,7 @@
 ---
 title: "[MCU] HEX 파일의 구조와 링커 스크립트의 역할"
 date: 2026-12-23 09:50:00 +0900
-categories: [차량 SW]
+categories: [차량 SW, TIL]
 description: "HEX 파일에 포함된 기계어와 메모리 주소 정보, Intel HEX 파일 형식, 링크 단계에서 링커 스크립트를 기반으로 메모리 주소를 할당하는 원리 정리"
 tags: [차량 SW, MCU, 빌드]
 series: "MCU 프로그래밍 공부 기록"

@@ -1,7 +1,7 @@
 ---
 title: "[MCU] MCU와 디버거, 컴파일러"
 date: 2026-12-11 22:27:00 +0900
-categories: [차량 SW]
+categories: [차량 SW, TIL]
 description: "MCU SW 개요 및 디버거, 컴파일러 개요"
 tags: [차량 SW, MCU]
 series: "MCU 프로그래밍 공부 기록"

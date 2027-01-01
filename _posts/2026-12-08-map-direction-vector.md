@@ -1,7 +1,7 @@
 ---
 title: "[Coding Test] Map & Direction Vector"
 date: 2026-12-08 19:57:00 +0900
-categories: [Algorithm, Coding Test]
+categories: [Algorithm, Coding Test, TIL]
 description: "맵과 방향벡터"
 tags: [Algorithm, Coding Test, C++]
 series: "코딩테스트 준비"

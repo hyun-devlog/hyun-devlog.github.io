@@ -1,7 +1,7 @@
 ---
 title: "[MCU] MCU SW 개발자를 위한 멀티미터 사용법 (DC 전압 측정 및 도통 테스트)"
 date: 2026-12-22 09:50:00 +0900
-categories: [차량 SW]
+categories: [차량 SW, TIL]
 description: "보드의 하드웨어 장애 분석을 위한 멀티미터 사용법과 DC 전압 측정, 회로도 및 PCB 설계 데이터를 활용한 측정 위치 확인, 도통 테스트 방법 정리"
 tags: [차량 SW, MCU, 하드웨어, 디버깅]
 series: "MCU 프로그래밍 공부 기록"

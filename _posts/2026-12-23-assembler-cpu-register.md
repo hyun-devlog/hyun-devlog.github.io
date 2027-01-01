@@ -1,7 +1,7 @@
 ---
 title: "[MCU] 어셈블리어와 CPU 레지스터의 이해 (MIPS 예시)"
 date: 2026-12-23 07:50:00 +0900
-categories: [차량 SW]
+categories: [차량 SW, TIL]
 description: "C 코드의 기계어 변환 및 CPU 명령어 실행 과정, CPU 레지스터의 구조, MIPS 명령어(add, addi)의 동작 원리와 CPU별 명령어 집합 구조(ISA)의 차이 정리"
 tags: [차량 SW, MCU, 컴퓨터 구조]
 series: "MCU 프로그래밍 공부 기록"

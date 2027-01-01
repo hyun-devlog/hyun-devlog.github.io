@@ -1,7 +1,7 @@
 ---
 title: "[MCU] 기계어의 개념과 명령어 인코딩 (MIPS 예시)"
 date: 2026-12-23 08:50:00 +0900
-categories: [차량 SW]
+categories: [차량 SW, TIL]
 description: "Flash 메모리에 저장되는 기계어와 어셈블리어의 관계, MIPS addi 및 add 명령어의 32비트 인코딩 규칙 정리"
 tags: [차량 SW, MCU, 컴퓨터 구조]
 series: "MCU 프로그래밍 공부 기록"

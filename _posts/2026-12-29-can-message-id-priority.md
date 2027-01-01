@@ -1,7 +1,7 @@
 ---
 title: "[CAN] 메시지 ID와 CAN DB, 우선순위(Arbitration), 버스로드"
 date: 2026-12-29 07:47:00 +0900
-categories: [차량 SW]
+categories: [차량 SW, TIL]
 description: "CAN의 메시지 식별 방식과 CAN Database의 역할, 메시지 ID 기반의 비파괴적 중재(Arbitration) 원리, Bus Load의 의미 및 관리 방법 정리"
 tags: [차량 SW, CAN]
 series: "CAN 통신 공부 기록"

@@ -1,7 +1,7 @@
 ---
 title: "[CAN] 시그널과 DLC, Start Bit / Length, Factor와 Offset"
 date: 2026-12-29 08:50:00 +0900
-categories: [차량 SW]
+categories: [차량 SW, TIL]
 description: "CAN 메시지의 Signal과 DLC 개념, CAN DB의 시그널 속성(Start Bit, Length, Unit), Factor와 Offset을 활용한 물리값의 정수 인코딩 방식 정리"
 tags: [차량 SW, CAN]
 series: "CAN 통신 공부 기록"

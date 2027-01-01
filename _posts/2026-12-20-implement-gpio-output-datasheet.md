@@ -1,7 +1,7 @@
 ---
 title: "[MCU] 데이터시트 보고 GPIO 출력 구현하기 (ATmega128)"
 date: 2026-12-20 10:30:00 +0900
-categories: [차량 SW]
+categories: [차량 SW, TIL]
 description: "ATmega128 데이터시트에서 핀, 레지스터, 주소를 확인하고 LED 깜빡이기를 구현하는 과정과 레지스터 이름의 실제 정의 방식 정리"
 tags: [차량 SW, MCU, GPIO]
 series: "MCU 프로그래밍 공부 기록"

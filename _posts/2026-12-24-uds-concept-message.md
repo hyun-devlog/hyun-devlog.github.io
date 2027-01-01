@@ -1,7 +1,7 @@
 ---
 title: "[UDS] UDS의 기본 개념과 메시지 구조 (SID, Response, NRC, Suppress 비트)"
 date: 2026-12-24 08:50:00 +0900
-categories: [차량 SW]
+categories: [차량 SW, TIL]
 description: "UDS의 Request/Response 구조, 서비스와 SID, Physical 및 Functional Addressing, Positive/Negative Response와 NRC, Suppress Positive Response 비트의 동작 원리 정리"
 tags: [차량 SW, UDS, CAN]
 series: "UDS 진단통신"

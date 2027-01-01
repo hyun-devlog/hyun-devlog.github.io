@@ -1,7 +1,7 @@
 ---
 title: "[Coding Test] Connected Component"
 date: 2026-12-08 20:34:00 +0900
-categories: [Algorithm, Coding Test]
+categories: [Algorithm, Coding Test, TIL]
 description: "연결된 컴포넌트"
 tags: [Algorithm, Coding Test, C++]
 series: "코딩테스트 준비"

@@ -1,7 +1,7 @@
 ---
 title: "[MCU] MCU와 Peripheral"
 date: 2026-12-19 22:07:00 +0900
-categories: [차량 SW]
+categories: [차량 SW, TIL]
 description: "MCU가 제공하는 다양한 기능과 이를 담당하는 Peripheral, MCU마다 다른 구성과 설명 자료를 찾는 방법 정리"
 tags: [차량 SW, MCU, Peripheral]
 series: "MCU 프로그래밍 공부 기록"

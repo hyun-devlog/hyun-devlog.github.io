@@ -1,7 +1,7 @@
 ---
 title: "[MCU] MCU와 Memory"
 date: 2026-12-19 21:27:00 +0900
-categories: [차량 SW]
+categories: [차량 SW, TIL]
 description: "MCU 메모리의 종류(Flash, RAM), 메모리 주소와 Memory Map 정리"
 tags: [차량 SW, MCU, Memory]
 series: "MCU 프로그래밍 공부 기록"

@@ -1,7 +1,7 @@
 ---
 title: "[AUTOSAR] Application SWC 설계"
 date: 2026-12-09 19:47:00 +0900
-categories: [차량 SW]
+categories: [차량 SW, TIL]
 description: "Application SWC 설계"
 tags: [차량 SW, AUTOSAR]
 series: "AUTOSAR 공부 기록"

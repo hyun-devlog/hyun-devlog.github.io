@@ -1,7 +1,7 @@
 ---
 title: "[리눅스] 프로세스: 상태 머신, 런큐와 스케줄러, ARM 레지스터로 본 프로세스"
-date: 2027-01-01 00:00:00 +0900
-categories: [리눅스 커널]
+date: 2027-01-01 10:10:00 +0900
+categories: [리눅스 커널, TIL]
 description: "리눅스 프로세스의 상태 머신(TASK_RUNNING, TASK_INTERRUPTIBLE, TASK_UNINTERRUPTIBLE), 런큐와 CFS 스케줄러, ps / top으로 확인하는 프로세스 상태, ARM 레지스터 관점에서 본 프로세스 정리"
 tags: [리눅스, 리눅스 커널, 프로세스, ARM]
 series: "ARM과 리눅스 커널 공부 기록"

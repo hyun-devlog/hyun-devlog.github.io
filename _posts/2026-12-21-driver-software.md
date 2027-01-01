@@ -1,7 +1,7 @@
 ---
 title: "[MCU] 드라이버 SW의 개념과 활용 (STM32 HAL 예시)"
 date: 2026-12-21 08:50:00 +0900
-categories: [차량 SW]
+categories: [차량 SW, TIL]
 description: "레지스터 직접 제어 방식의 한계와 이를 API로 추상화하는 드라이버 SW의 개념 및 STM32 HAL, C2000Ware, Arduino API 비교"
 tags: [차량 SW, MCU, STM32]
 series: "MCU 프로그래밍 공부 기록"
