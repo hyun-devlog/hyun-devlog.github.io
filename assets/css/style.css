@@ -496,3 +496,21 @@ mark { background: #ffe58a; color: #191f28; border-radius: 3px; padding: 0 1px; 
   .activity .section-head { flex-wrap: wrap; gap: 10px; }
   .cal-top { flex-wrap: wrap; }
 }
+
+/* ---------- 공부 기록 월별 보기: 폭에 맞춰 자동 배치 ----------
+   달력 옆에 기록 목록이 들어갈 자리(260px)가 없으면 목록을 달력 아래로 내립니다.
+   (TIL 페이지처럼 본문이 좁거나, 달이 2~3개로 늘어날 때 글자가 세로로 깨지지 않게) */
+.study-cal.is-month .study-body {
+  display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px 28px;
+}
+.study-cal.is-month .month-wrap { flex: 0 1 auto; min-width: 0; max-width: 100%; padding: 4px 4px 6px; margin: -4px; }  /* 선택 테두리가 잘리지 않게 여백 */
+.study-cal.is-month .study-day {
+  flex: 1 1 260px; min-width: 260px; min-height: 0;
+  margin: 0; padding: 16px 18px; border: 0; border-radius: 12px; background: var(--bg-soft);
+}
+.study-day-list li { align-items: flex-start; }
+.study-day-list li a { min-width: 0; overflow-wrap: anywhere; }
+.study-day-list .badge { margin-top: 3px; }
+@media (max-width: 760px) {
+  .study-cal.is-month .study-day { min-width: 0; flex-basis: 100%; padding: 14px 16px; }
+}
